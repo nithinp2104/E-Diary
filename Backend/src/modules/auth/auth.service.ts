@@ -209,6 +209,12 @@ export class AuthService {
       name: user.name,
       email: user.email,
       isActive: user.isActive,
+      subscriptionStatus: !user.subscriptionExpiresAt
+        ? 'none'
+        : user.subscriptionExpiresAt.getTime() > Date.now()
+          ? 'active'
+          : 'expired',
+      subscriptionExpiresAt: user.subscriptionExpiresAt,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };

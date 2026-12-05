@@ -23,13 +23,15 @@ export interface UserAttributes {
   email: string;
   passwordHash: string;
   isActive: boolean;
+  /** End of paid access; null when the user never subscribed. */
+  subscriptionExpiresAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export type UserCreationAttributes = Optional<
   UserAttributes,
-  'id' | 'isActive' | 'createdAt' | 'updatedAt'
+  'id' | 'isActive' | 'subscriptionExpiresAt' | 'createdAt' | 'updatedAt'
 >;
 
 @Table({ tableName: 'users', underscored: true, timestamps: true })
@@ -57,6 +59,10 @@ export class User extends Model<UserAttributes, UserCreationAttributes> {
   @Default(true)
   @Column(DataType.BOOLEAN)
   isActive: boolean;
+
+  @AllowNull(true)
+  @Column(DataType.DATE)
+  subscriptionExpiresAt: Date | null;
 
   @CreatedAt
   @Column(DataType.DATE)

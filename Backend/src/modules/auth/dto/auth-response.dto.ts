@@ -14,6 +14,16 @@ export class UserProfileDto {
   @ApiProperty({ example: true })
   isActive: boolean;
 
+  @ApiProperty({
+    enum: ['active', 'expired', 'none'],
+    example: 'active',
+    description: 'Derived on the server from subscriptionExpiresAt.',
+  })
+  subscriptionStatus: 'active' | 'expired' | 'none';
+
+  @ApiProperty({ type: String, format: 'date-time', nullable: true, example: '2026-12-23T10:00:00.000Z' })
+  subscriptionExpiresAt: Date | null;
+
   @ApiProperty({ example: '2026-11-13T10:00:00.000Z' })
   createdAt: Date;
 

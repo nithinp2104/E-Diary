@@ -22,6 +22,7 @@ const PUBLIC_USER_ATTRIBUTES = [
   'name',
   'email',
   'isActive',
+  'subscriptionExpiresAt',
   'createdAt',
   'updatedAt',
 ] as const satisfies readonly (keyof PublicUser)[];
@@ -86,6 +87,7 @@ function toPublicUser(user: User): PublicUser {
     name: user.name,
     email: user.email,
     isActive: user.isActive,
+    subscriptionExpiresAt: user.subscriptionExpiresAt ?? null,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   };

@@ -34,4 +34,9 @@ function resolveApiBaseUrl(): string {
 export const env = {
   apiBaseUrl: resolveApiBaseUrl(),
   apiTimeoutMs: 15_000,
+  /**
+   * TESTING ONLY: treat every signed-in user as subscribed until a payment gateway and
+   * backend subscription data exist. Ignored outside development builds (`__DEV__`).
+   */
+  devAssumeSubscription: __DEV__ && process.env.EXPO_PUBLIC_DEV_ASSUME_SUBSCRIPTION === 'true',
 } as const;

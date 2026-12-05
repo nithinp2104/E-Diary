@@ -167,3 +167,18 @@ export const cardStyle: ViewStyle = {
   padding: spacing.xxl,
   ...shadows.card,
 };
+
+/**
+ * Soft category tints (avatars, icon tiles, training banners). `from`/`to` drive the
+ * gradient behind initials, `fg` is the text/icon colour drawn on top.
+ */
+export const tones = {
+  blue: { from: '#DCE6FA', to: '#B4C6F0', fg: '#1E40AF', solid: '#1E40AF', solidDeep: '#172F80' },
+  teal: { from: '#D6E8EE', to: '#A9CADB', fg: '#1F4E66', solid: '#2B7A8C', solidDeep: '#1F5568' },
+  sand: { from: '#F3E3CF', to: '#E0C39E', fg: '#6B4423', solid: '#B45309', solidDeep: '#8A3F07' },
+  lilac: { from: '#E6E0F5', to: '#C3B5E6', fg: '#3E2F7A', solid: '#6D5BD0', solidDeep: '#4B3A9E' },
+  mint: { from: '#D6EEDF', to: '#A7D6B8', fg: '#1F5E3A', solid: '#2F8F5B', solidDeep: '#1D6B41' },
+  peach: { from: '#FBE6D4', to: '#F0C7A4', fg: '#8A3F07', solid: '#C2410C', solidDeep: '#9A3412' },
+} as const;
+
+export type Tone = keyof typeof tones;

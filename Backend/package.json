@@ -23,7 +23,8 @@
     "db:migrate": "nest build && node --env-file-if-exists=.env dist/database/migrate.js up",
     "db:migrate:undo": "nest build && node --env-file-if-exists=.env dist/database/migrate.js down",
     "db:migrate:undo:all": "nest build && node --env-file-if-exists=.env dist/database/migrate.js down --to 0",
-    "db:migrate:status": "nest build && node --env-file-if-exists=.env dist/database/migrate.js pending && node --env-file-if-exists=.env dist/database/migrate.js executed"
+    "db:migrate:status": "nest build && node --env-file-if-exists=.env dist/database/migrate.js pending && node --env-file-if-exists=.env dist/database/migrate.js executed",
+    "subscription:grant": "nest build && node --env-file-if-exists=.env dist/database/grant-subscription.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

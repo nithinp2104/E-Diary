@@ -17,6 +17,9 @@ export interface UserProfile {
   name: string;
   email: string;
   isActive: boolean;
+  /** Derived by the server from `subscriptionExpiresAt`. Optional for older backends. */
+  subscriptionStatus?: 'active' | 'expired' | 'none';
+  subscriptionExpiresAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }
