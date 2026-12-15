@@ -19,7 +19,7 @@ export default function MissionScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xxl }}
         showsVerticalScrollIndicator={false}>
         <View style={[styles.hero, { paddingTop: insets.top + spacing.md }]}>
-          <CampusIllustration tone="blue" />
+          <CampusIllustration tone="maroon" />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Go back"

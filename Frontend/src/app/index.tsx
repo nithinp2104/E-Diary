@@ -48,7 +48,7 @@ export default function Index() {
 }
 
 /**
- * Dark-blue welcome: the blue ring and "Hello" fade in first, then the red bolt
+ * Deep-maroon welcome: the gold ring and "Hello" fade in first, then the red bolt
  * flies in from the right edge and lands in the ring above "Hello", completing the logo.
  */
 function WelcomeScreen() {

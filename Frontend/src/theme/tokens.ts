@@ -5,49 +5,65 @@
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
 export const colors = {
-  primary: '#1E40AF',
-  primaryPressed: '#1E3A8A',
-  primarySoft: '#DBEAFE',
+  /** Maroon brand colour: buttons, links, header bands, selected states. */
+  primary: '#7F1D2D',
+  primaryPressed: '#621522',
+  primarySoft: '#F8E1E4',
   onPrimary: '#FFFFFF',
 
-  background: '#F2F5FA',
+  /** Golden-yellow accent: highlights, progress, badges, logo ring. Never used for body text on white. */
+  accent: '#F5B400',
+  accentPressed: '#D99A00',
+  accentSoft: '#FFF4D1',
+  accentBorder: '#F6D77A',
+  onAccent: '#4A0F19',
+
+  background: '#FBF6EE',
   surface: '#FFFFFF',
-  surfaceMuted: '#F8FAFC',
+  surfaceMuted: '#FDF9F3',
 
-  text: '#0F172A',
-  textSecondary: '#475569',
-  textMuted: '#64748B',
-  textDisabled: '#94A3B8',
+  text: '#2B1418',
+  textSecondary: '#5E4A4D',
+  textMuted: '#7A6568',
+  textDisabled: '#AE9EA0',
 
-  border: '#E2E8F0',
-  borderStrong: '#CBD5E1',
+  border: '#EFE3D6',
+  borderStrong: '#DCC9B8',
 
-  danger: '#B91C1C',
-  dangerSoft: '#FEF2F2',
-  dangerBorder: '#FECACA',
-  success: '#15803D',
-  successSoft: '#F0FDF4',
-  successBorder: '#BBF7D0',
-  info: '#1E40AF',
-  infoSoft: '#EFF6FF',
-  infoBorder: '#BFDBFE',
+  danger: '#C62828',
+  dangerSoft: '#FDF0F0',
+  dangerBorder: '#F5C2C2',
+  success: '#2E7D32',
+  successSoft: '#F1F8EE',
+  successBorder: '#C5E1B9',
+  info: '#7F1D2D',
+  infoSoft: '#FFF6DB',
+  infoBorder: '#F6D77A',
   warning: '#B45309',
-  warningSoft: '#FFFBEB',
+  warningSoft: '#FFF8E6',
 
   /** Welcome (splash) screen and brand logo. */
-  splashBackground: '#0B1F4D',
-  brandRing: '#1DA9E1',
-  brandBolt: '#EE1C25',
+  splashBackground: '#3D0A13',
+  brandRing: '#F5B400',
+  brandBolt: '#E3262F',
 
-  /** Blue header band shared by every screen. */
-  hero: '#1E40AF',
-  heroDeep: '#172F80',
-  heroDecor: 'rgba(255, 255, 255, 0.07)',
-  onPrimaryMuted: '#BFDBFE',
-  backdrop: 'rgba(11, 31, 77, 0.6)',
+  /** Maroon header band shared by every screen. */
+  hero: '#7F1D2D',
+  heroDeep: '#5A1220',
+  heroDecor: 'rgba(255, 196, 46, 0.12)',
+  onPrimaryMuted: '#FFE3A3',
+  backdrop: 'rgba(43, 10, 18, 0.6)',
 
-  disabled: '#CBD5E1',
-  overlay: 'rgba(242, 245, 250, 0.96)',
+  /** Holiday calendar (2027 GO): general (offices closed) and optional holidays. */
+  holiday: '#C62828',
+  holidaySoft: '#FDE8E8',
+  holidayBorder: '#F2B8B8',
+  optionalHoliday: '#7B2D8E',
+  optionalHolidaySoft: '#F4E8F7',
+  optionalHolidayBorder: '#DDBCE6',
+
+  disabled: '#DCC9B8',
+  overlay: 'rgba(251, 246, 238, 0.96)',
 } as const;
 
 export const fontSizes = {
@@ -139,23 +155,23 @@ export const sizes = {
 export const shadows = {
   card: Platform.select<ViewStyle>({
     ios: {
-      shadowColor: '#0F172A',
+      shadowColor: '#3D0A13',
       shadowOpacity: 0.08,
       shadowRadius: 20,
       shadowOffset: { width: 0, height: 8 },
     },
     android: { elevation: 4 },
-    default: { boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)' },
+    default: { boxShadow: '0 8px 24px rgba(61, 10, 19, 0.08)' },
   }),
   button: Platform.select<ViewStyle>({
     ios: {
-      shadowColor: '#1E40AF',
+      shadowColor: '#7F1D2D',
       shadowOpacity: 0.25,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
     },
     android: { elevation: 3 },
-    default: { boxShadow: '0 4px 12px rgba(30, 64, 175, 0.25)' },
+    default: { boxShadow: '0 4px 12px rgba(127, 29, 45, 0.28)' },
   }),
 } as const;
 
@@ -173,11 +189,11 @@ export const cardStyle: ViewStyle = {
  * gradient behind initials, `fg` is the text/icon colour drawn on top.
  */
 export const tones = {
-  blue: { from: '#DCE6FA', to: '#B4C6F0', fg: '#1E40AF', solid: '#1E40AF', solidDeep: '#172F80' },
-  teal: { from: '#D6E8EE', to: '#A9CADB', fg: '#1F4E66', solid: '#2B7A8C', solidDeep: '#1F5568' },
+  maroon: { from: '#F8E1E4', to: '#EBB3BC', fg: '#7F1D2D', solid: '#7F1D2D', solidDeep: '#5A1220' },
+  gold: { from: '#FFF1C7', to: '#F7D673', fg: '#7A4E00', solid: '#C98F00', solidDeep: '#8F6400' },
   sand: { from: '#F3E3CF', to: '#E0C39E', fg: '#6B4423', solid: '#B45309', solidDeep: '#8A3F07' },
-  lilac: { from: '#E6E0F5', to: '#C3B5E6', fg: '#3E2F7A', solid: '#6D5BD0', solidDeep: '#4B3A9E' },
-  mint: { from: '#D6EEDF', to: '#A7D6B8', fg: '#1F5E3A', solid: '#2F8F5B', solidDeep: '#1D6B41' },
+  wine: { from: '#F4DDE8', to: '#E0AFC6', fg: '#6E1E45', solid: '#8E2A5A', solidDeep: '#661B40' },
+  olive: { from: '#ECEBD2', to: '#D3D1A2', fg: '#4F4E16', solid: '#7A7A22', solidDeep: '#585816' },
   peach: { from: '#FBE6D4', to: '#F0C7A4', fg: '#8A3F07', solid: '#C2410C', solidDeep: '#9A3412' },
 } as const;
 

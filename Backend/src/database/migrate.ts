@@ -18,11 +18,17 @@ import { validateDatabaseEnv } from '../config/env.validation.js';
 import { createUsersTable } from './migrations/20261113000001-create-users.js';
 import { createRefreshSessionsTable } from './migrations/20261113000002-create-refresh-sessions.js';
 import { addUserSubscription } from './migrations/20261123000001-add-user-subscription.js';
+import { createDiaryNotesTable } from './migrations/20261215000001-create-diary-notes.js';
 import type { Migration, MigrationContext } from './migrations/migration-context.js';
 import { buildSequelizeOptions } from './sequelize.config.js';
 
 /** Ordered list of migrations. Append new migrations here; never reorder or edit applied ones. */
-const MIGRATIONS: Migration[] = [createUsersTable, createRefreshSessionsTable, addUserSubscription];
+const MIGRATIONS: Migration[] = [
+  createUsersTable,
+  createRefreshSessionsTable,
+  addUserSubscription,
+  createDiaryNotesTable,
+];
 
 async function main(): Promise<void> {
   const env = validateDatabaseEnv(process.env);

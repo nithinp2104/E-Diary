@@ -10,6 +10,7 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor.
 import { AppConfigModule } from './config/config.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { NotesModule } from './modules/notes/notes.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     DatabaseModule,
     ThrottlerModule.forRoot([{ name: 'default', ...RATE_LIMITS.default }]),
     AuthModule,
+    NotesModule,
   ],
   controllers: [AppController],
   providers: [

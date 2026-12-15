@@ -20,12 +20,13 @@ interface MenuItem {
 
 const MENU: MenuItem[] = [
   { label: 'Home', icon: 'home', href: '/home' },
+  { label: 'My Diary 2027', icon: 'book', href: '/calendar' },
   { label: 'Our Mission', icon: 'target', href: '/mission' },
   { label: 'Our Organisation', icon: 'users', href: '/organisation' },
   { label: 'Our Trainings', icon: 'graduation', href: '/trainings' },
   { label: 'Departments', icon: 'building', href: '/departments' },
   { label: 'GOs & Announcements', icon: 'fileText', badge: String(ANNOUNCEMENTS.length) },
-  { label: 'Holiday Calendar', icon: 'calendar' },
+  { label: 'Holiday Calendar', icon: 'calendar', href: '/calendar' },
 ];
 
 const ANIMATION_MS = 220;
@@ -86,7 +87,7 @@ export function AppDrawer({ visible, onClose }: { visible: boolean; onClose: () 
         <View style={[styles.profile, { paddingTop: insets.top + spacing.xl }]}>
           <View style={styles.decor} />
           <View style={styles.profileTop}>
-            <Avatar name={name} tone="blue" initialsSize={22} style={styles.avatar} />
+            <Avatar name={name} tone="maroon" initialsSize={22} style={styles.avatar} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Close menu"
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
     height: AVATAR_SIZE,
     borderRadius: radius.pill,
     borderWidth: 3,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
+    borderColor: colors.accent,
   },
   close: {
     width: sizes.minTouchTarget,

@@ -99,7 +99,7 @@ export function FilterChips<T extends string>({
   );
 }
 
-/** Blue overline with a hairline rule, e.g. "LEADERSHIP ────". */
+/** Maroon overline with a hairline rule, e.g. "LEADERSHIP ────". */
 export function SectionLabel({ label, rule = true }: { label: string; rule?: boolean }) {
   return (
     <View style={styles.sectionLabel}>
@@ -112,7 +112,7 @@ export function SectionLabel({ label, rule = true }: { label: string; rule?: boo
 }
 
 /** Rounded tinted square holding an icon. */
-export function IconTile({ icon, tone = 'blue', size = 44 }: { icon: IconName; tone?: Tone; size?: number }) {
+export function IconTile({ icon, tone = 'maroon', size = 44 }: { icon: IconName; tone?: Tone; size?: number }) {
   const palette = tones[tone];
   return (
     <View style={[styles.iconTile, { width: size, height: size, backgroundColor: `${palette.from}` }]}>
@@ -161,7 +161,7 @@ const tagText = {
 };
 
 const tagStyles = StyleSheet.create({
-  neutral: { backgroundColor: '#EEF1F6' },
+  neutral: { backgroundColor: colors.surfaceMuted, borderWidth: sizes.borderWidth, borderColor: colors.border },
   primary: { backgroundColor: colors.infoSoft },
   danger: { backgroundColor: colors.dangerSoft },
   warning: { backgroundColor: colors.warningSoft },

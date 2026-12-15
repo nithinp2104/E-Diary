@@ -20,7 +20,7 @@ export interface HeroScreenProps {
 }
 
 /**
- * Standard E-Diary screen: a blue header band (logo, step, title) with the white
+ * Standard E-Diary screen: a maroon header band (logo, step, title) with the white
  * content cards overlapping its lower edge. Scrolls and avoids the keyboard.
  */
 export function HeroScreen({ title, subtitle, step, onBack, footer, children }: HeroScreenProps) {
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.heroDecor,
     borderWidth: sizes.borderWidth,
-    borderColor: 'rgba(255, 255, 255, 0.18)',
+    borderColor: 'rgba(255, 211, 92, 0.35)',
   },
   stepText: {
     fontWeight: '600',
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
   },
   progressSegmentActive: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.accent,
   },
   titles: {
     gap: spacing.sm,

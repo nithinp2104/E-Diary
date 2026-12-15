@@ -4,7 +4,7 @@ import Svg, { Ellipse, Polygon } from 'react-native-svg';
 import { colors } from '@/theme';
 
 /**
- * E-Diary logo (blue ring + red lightning bolt), split into two layers so each can be
+ * E-Diary logo (gold ring + red lightning bolt), split into two layers so each can be
  * animated on its own. Both layers share the same viewBox, so stacking them at the same
  * size reproduces the full logo.
  */

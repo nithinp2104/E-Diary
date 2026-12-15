@@ -6,7 +6,7 @@ import { AppText } from './app-text';
 
 const CHECK_SIZE = 22;
 
-/** "✓ Benefit" row with a soft blue check badge. */
+/** "✓ Benefit" row with a soft gold check badge. */
 export function CheckItem({ label }: { label: string }) {
   return (
     <View style={styles.checkRow}>
@@ -50,7 +50,9 @@ const styles = StyleSheet.create({
     width: CHECK_SIZE,
     height: CHECK_SIZE,
     borderRadius: radius.pill,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
+    borderWidth: sizes.borderWidth,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },

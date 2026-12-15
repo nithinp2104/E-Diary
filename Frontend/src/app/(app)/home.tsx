@@ -18,16 +18,16 @@ import { Icon, type IconName } from '@/components/icon';
 import { CampusIllustration } from '@/components/illustrations';
 import { AppButton, AppText, ArrowLink, SectionLabel, Tag } from '@/components/ui';
 import { useAuth } from '@/features/auth';
+import { upcomingGeneralHolidays } from '@/features/holidays';
+import { formatShortDate, MONTH_NAMES, todayKey } from '@/features/notes';
 import {
   ANNOUNCEMENTS,
   BANNERS,
   DEPARTMENTS,
-  HOLIDAYS,
   MISSION,
-  PEOPLE,
   TRAININGS,
-  type Person,
 } from '@/features/content/data';
+import { MEMBERS, memberTone, type Member } from '@/features/organisation/data';
 import { cardStyle, colors, radius, sizes, spacing } from '@/theme';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -43,8 +43,9 @@ function greetingFor(date: Date) {
   return 'Good evening';
 }
 
-const LEADERS = PEOPLE.filter((person) => person.group === 'leadership').slice(0, 2);
-const HEADS = PEOPLE.filter((person) => person.group === 'hod');
+/** President and Secretary of APEDAEWA. */
+const LEADERS = MEMBERS.filter((member) => member.officeBearer).slice(0, 2);
+const HEADS = MEMBERS.filter((member) => member.role === 'Vice President');
 const NEXT_TRAINING = TRAININGS[0];
 
 export default function HomeScreen() {
@@ -80,7 +81,7 @@ export default function HomeScreen() {
             <View style={styles.bellDot} />
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Open profile menu" onPress={() => setIsDrawerOpen(true)}>
-            <Avatar name={name} tone="blue" initialsSize={13} style={styles.topAvatar} />
+            <Avatar name={name} tone="maroon" initialsSize={13} style={styles.topAvatar} />
           </Pressable>
         </View>
       </View>
@@ -110,14 +111,14 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
-          <SectionLabel label="Leadership" rule={false} />
+          <SectionLabel label="Office Bearers" rule={false} />
           <View style={styles.leaderRow}>
             {LEADERS.map((person) => (
               <LeaderCard key={person.id} person={person} />
             ))}
           </View>
 
-          <SectionLabel label="Heads of Department" rule={false} />
+          <SectionLabel label="Vice Presidents" rule={false} />
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -197,9 +198,19 @@ export default function HomeScreen() {
             ))}
           </ExploreCard>
 
-          <ExploreCard icon="calendar" title="Holiday Calendar">
+          <ExploreCard icon="book" title="My Diary 2027" right={<Tag label="Private" tone="primary" />}>
+            <AppText variant="small" color="textSecondary">
+              Pick any date in 2027 to write a note. Only you can see what you save.
+            </AppText>
+            <ArrowLink label="Open my diary" onPress={() => router.push('/calendar')} />
+          </ExploreCard>
+
+          <ExploreCard
+            icon="calendar"
+            title="Holiday Calendar"
+            right={<ArrowLink label="View all" onPress={() => router.push('/calendar')} />}>
             <View style={styles.holidayRow}>
-              {HOLIDAYS.map((holiday, index) => {
+              {nextHolidays().map((holiday, index) => {
                 const featured = index === 0;
                 return (
                   <View key={holiday.id} style={[styles.holiday, featured && styles.holidayFeatured]}>
@@ -227,6 +238,19 @@ export default function HomeScreen() {
       <AppDrawer visible={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
     </View>
   );
+}
+
+/** Next two general holidays from the 2027 GO, shaped for the home card. */
+function nextHolidays() {
+  return upcomingGeneralHolidays(todayKey(), 2).map((holiday, index) => {
+    const [weekday] = formatShortDate(holiday.date).split(' · ');
+    return {
+      id: holiday.date,
+      label: index === 0 ? `Next · ${weekday}` : weekday,
+      date: `${Number(holiday.date.slice(8, 10))} ${MONTH_NAMES[Number(holiday.date.slice(5, 7)) - 1].slice(0, 3)}`,
+      name: holiday.name,
+    };
+  });
 }
 
 function BannerCarousel() {
@@ -274,10 +298,10 @@ function BannerCarousel() {
   );
 }
 
-function LeaderCard({ person }: { person: Person }) {
+function LeaderCard({ person }: { person: Member }) {
   return (
     <View style={styles.leaderCard}>
-      <Avatar name={person.name} tone={person.tone} photo={person.photo} initialsSize={34} style={styles.leaderPhoto} />
+      <Avatar name={person.name} tone={memberTone(person)} photo={person.photo} initialsSize={34} style={styles.leaderPhoto} />
       <View style={styles.leaderInfo}>
         <AppText variant="label" numberOfLines={2}>
           {person.name}
@@ -290,15 +314,15 @@ function LeaderCard({ person }: { person: Person }) {
   );
 }
 
-function HeadCard({ person }: { person: Person }) {
+function HeadCard({ person }: { person: Member }) {
   return (
     <View style={styles.headCard}>
-      <Avatar name={person.name} tone={person.tone} photo={person.photo} initialsSize={18} style={styles.headPhoto} />
+      <Avatar name={person.name} tone={memberTone(person)} photo={person.photo} initialsSize={18} style={styles.headPhoto} />
       <AppText variant="label" align="center" numberOfLines={1}>
         {person.name}
       </AppText>
       <AppText variant="caption" color="textSecondary" align="center" numberOfLines={2}>
-        {person.role}, {person.department}
+        {person.role} · {person.utility}
       </AppText>
     </View>
   );
@@ -456,7 +480,7 @@ const styles = StyleSheet.create({
   },
   dotActive: {
     width: 18,
-    backgroundColor: colors.onPrimary,
+    backgroundColor: colors.accent,
   },
   section: {
     gap: spacing.md,

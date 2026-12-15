@@ -7,49 +7,7 @@ import type { Tone } from '@/theme';
 
 export const ORGANISATION_NAME = 'Deccan Public Services Institute';
 
-// ─── Organisation ────────────────────────────────────────────────────────────
-
-export type PersonGroup = 'leadership' | 'hod' | 'staff';
-
-export interface Person {
-  id: string;
-  name: string;
-  role: string;
-  department?: string;
-  group: PersonGroup;
-  tone: Tone;
-  /** Remote or bundled photo. Initials are shown until one is supplied. */
-  photo?: string;
-}
-
-export const PEOPLE: Person[] = [
-  { id: 'mr', name: 'Dr. Meera Raghavan', role: 'Director General', group: 'leadership', tone: 'blue' },
-  { id: 'ak', name: 'Arvind Kulkarni', role: 'Additional Director', group: 'leadership', tone: 'teal' },
-  { id: 'fb', name: 'Farah Begum', role: 'Registrar', group: 'leadership', tone: 'sand' },
-  { id: 'sv', name: 'Srinivas Varma', role: 'Joint Director', group: 'leadership', tone: 'lilac' },
-  { id: 'ag', name: 'Anjali Gupta', role: 'Chief Vigilance Officer', group: 'leadership', tone: 'mint' },
-  { id: 'hk', name: 'Harish Kumar', role: 'Chief Administrative Officer', group: 'leadership', tone: 'peach' },
-
-  { id: 'sr', name: 'Sunita Reddy', role: 'Joint Director', department: 'Training', group: 'hod', tone: 'lilac' },
-  { id: 'rm', name: 'Rahul Menon', role: 'Deputy Director', department: 'Administration', group: 'hod', tone: 'blue' },
-  { id: 'pn', name: 'Priya Nair', role: 'Accounts Officer', department: 'Finance', group: 'hod', tone: 'mint' },
-  { id: 'ki', name: 'Kavya Iyer', role: 'Assistant Director', department: 'HR', group: 'hod', tone: 'sand' },
-  { id: 'is', name: 'Imran Shaikh', role: 'Systems Officer', department: 'IT', group: 'hod', tone: 'teal' },
-  { id: 'dj', name: 'Deepa Joshi', role: 'Research Associate', department: 'Research', group: 'hod', tone: 'peach' },
-
-  { id: 'vr', name: 'Vikram Rao', role: 'Section Officer', department: 'Administration', group: 'staff', tone: 'blue' },
-  { id: 'nk', name: 'Nikhil Kapoor', role: 'Course Director', department: 'Training', group: 'staff', tone: 'teal' },
-  { id: 'lt', name: 'Lakshmi Thomas', role: 'Training Coordinator', department: 'Training', group: 'staff', tone: 'sand' },
-  { id: 'ap', name: 'Arjun Pillai', role: 'Senior Assistant', department: 'Finance', group: 'staff', tone: 'mint' },
-  { id: 'ss', name: 'Sneha Shetty', role: 'Welfare Officer', department: 'HR', group: 'staff', tone: 'lilac' },
-  { id: 'md', name: 'Manoj Das', role: 'Network Engineer', department: 'IT', group: 'staff', tone: 'peach' },
-];
-
-export const PERSON_GROUPS: { id: PersonGroup; label: string; filterLabel: string }[] = [
-  { id: 'leadership', label: 'Leadership', filterLabel: 'Leadership' },
-  { id: 'hod', label: 'Heads of Department', filterLabel: 'HoDs' },
-  { id: 'staff', label: 'Staff', filterLabel: 'Staff' },
-];
+// ─── People ───────────────────────────────────────────────────────────────────
 
 export function getInitials(name: string): string {
   const parts = name
@@ -118,7 +76,7 @@ export const TRAININGS: Training[] = [
     start: { month: 'NOV', day: '18' },
     venue: 'Training Hall B',
     schedule: '3 days · 10:00–4:30',
-    tone: 'blue',
+    tone: 'maroon',
     fewSeats: true,
   },
   {
@@ -130,7 +88,7 @@ export const TRAININGS: Training[] = [
     start: { month: 'NOV', day: '25' },
     venue: 'Live webinar',
     schedule: '1 day · 2:30–5:00',
-    tone: 'teal',
+    tone: 'gold',
   },
   {
     id: 'leadership',
@@ -141,7 +99,7 @@ export const TRAININGS: Training[] = [
     start: { month: 'DEC', day: '2' },
     venue: 'Conference Room 1',
     schedule: '3 days · residential',
-    tone: 'lilac',
+    tone: 'wine',
   },
   {
     id: 'noting',
@@ -152,7 +110,7 @@ export const TRAININGS: Training[] = [
     start: { month: 'DEC', day: '9' },
     venue: 'Training Hall A',
     schedule: '2 days · 10:00–4:30',
-    tone: 'mint',
+    tone: 'olive',
   },
 ];
 
@@ -178,7 +136,7 @@ export const DEPARTMENTS: Department[] = [
     head: 'Rahul Menon',
     staffCount: 48,
     icon: 'building',
-    tone: 'blue',
+    tone: 'maroon',
   },
   {
     id: 'finance',
@@ -187,7 +145,7 @@ export const DEPARTMENTS: Department[] = [
     head: 'Priya Nair',
     staffCount: 32,
     icon: 'card',
-    tone: 'mint',
+    tone: 'olive',
   },
   {
     id: 'hr',
@@ -205,7 +163,7 @@ export const DEPARTMENTS: Department[] = [
     head: 'Sunita Reddy',
     staffCount: 41,
     icon: 'graduation',
-    tone: 'lilac',
+    tone: 'wine',
   },
   {
     id: 'it',
@@ -214,7 +172,7 @@ export const DEPARTMENTS: Department[] = [
     head: 'Imran Shaikh',
     staffCount: 22,
     icon: 'monitor',
-    tone: 'teal',
+    tone: 'gold',
   },
   {
     id: 'research',
@@ -231,8 +189,8 @@ export const DEPARTMENTS: Department[] = [
 
 export const BANNERS: { id: string; tag: string; title: string; tone: Tone }[] = [
   { id: 'foundation', tag: 'Campus', title: 'Foundation Day — 18 November, Main Auditorium', tone: 'sand' },
-  { id: 'eoffice', tag: 'Training', title: 'e-Office training — few seats left for 18–20 Nov', tone: 'blue' },
-  { id: 'rti', tag: 'Webinar', title: 'RTI Act webinar on 25 November, 2:30 PM', tone: 'teal' },
+  { id: 'eoffice', tag: 'Training', title: 'e-Office training — few seats left for 18–20 Nov', tone: 'maroon' },
+  { id: 'rti', tag: 'Webinar', title: 'RTI Act webinar on 25 November, 2:30 PM', tone: 'gold' },
 ];
 
 export const ANNOUNCEMENTS = [
@@ -240,7 +198,3 @@ export const ANNOUNCEMENTS = [
   { id: 'fd', meta: 'Announcement · 9 Nov 2026', title: 'Foundation Day celebrations on 18 November' },
 ];
 
-export const HOLIDAYS = [
-  { id: 'h1', label: 'Next · Sat', date: '28 Nov', name: 'Fourth Saturday' },
-  { id: 'h2', label: 'Fri', date: '25 Dec', name: 'Christmas Day' },
-];

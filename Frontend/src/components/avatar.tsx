@@ -26,7 +26,8 @@ export function GradientFill({ from, to }: { from: string; to: string }) {
 interface AvatarProps {
   name: string;
   tone: Tone;
-  photo?: string;
+  /** Remote URL or bundled `require()` image. */
+  photo?: string | number;
   /** Font size of the initials; the container is sized by `style`. */
   initialsSize?: number;
   style?: StyleProp<ViewStyle>;

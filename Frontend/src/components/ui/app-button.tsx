@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
 
 const pressedStyles = StyleSheet.create({
   primary: { backgroundColor: colors.primaryPressed },
-  secondary: { backgroundColor: colors.infoSoft },
+  secondary: { backgroundColor: colors.primarySoft },
   link: { opacity: 0.6 },
 });

@@ -5,11 +5,11 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-na
 import { tones, type Tone } from '@/theme';
 
 const SKIES: Record<Tone, [string, string]> = {
-  sand: ['#F3C9A3', '#C9D3EE'],
-  blue: ['#8FA8E6', '#DCE6FA'],
-  teal: ['#8DBACB', '#E3F0F4'],
-  lilac: ['#B8A9E6', '#ECE8F8'],
-  mint: ['#9ED2B3', '#E6F4EC'],
+  sand: ['#F3C9A3', '#FBEBD6'],
+  maroon: ['#E9A5A0', '#FCE7C8'],
+  gold: ['#F7C95A', '#FFF1CC'],
+  wine: ['#D9A0BC', '#F8E6EE'],
+  olive: ['#C9C98A', '#F2F1DE'],
   peach: ['#F2B996', '#FBE9DD'],
 };
 
@@ -21,7 +21,7 @@ function useGradientId(prefix: string) {
  * Stylised institute building against a sky, used for banners and the mission header.
  * `shade` darkens the lower part so white text on top stays readable.
  */
-export function CampusIllustration({ tone = 'blue', shade = true }: { tone?: Tone; shade?: boolean }) {
+export function CampusIllustration({ tone = 'maroon', shade = true }: { tone?: Tone; shade?: boolean }) {
   const sky = useGradientId('sky');
   const fade = useGradientId('fade');
   const [top, bottom] = SKIES[tone];
@@ -41,24 +41,24 @@ export function CampusIllustration({ tone = 'blue', shade = true }: { tone?: Ton
           <Stop offset="1" stopColor={bottom} />
         </LinearGradient>
         <LinearGradient id={fade} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0.35" stopColor="#0B1F4D" stopOpacity={0} />
-          <Stop offset="1" stopColor="#0B1F4D" stopOpacity={0.75} />
+          <Stop offset="0.35" stopColor="#3D0A13" stopOpacity={0} />
+          <Stop offset="1" stopColor="#3D0A13" stopOpacity={0.75} />
         </LinearGradient>
       </Defs>
       <Rect width={360} height={200} fill={`url(#${sky})`} />
-      <Circle cx={286} cy={62} r={22} fill="#FCE7C8" opacity={0.9} />
-      <G fill="#E9EEF8">
+      <Circle cx={286} cy={62} r={22} fill="#FFD35C" opacity={0.95} />
+      <G fill="#FDF6EA">
         <Path d="M96 70 L180 36 L264 70 Z" />
         <Rect x={102} y={70} width={156} height={100} />
       </G>
-      <Rect x={150} y={44} width={60} height={20} fill="#DCE4F5" />
-      <G fill="#3D5BA9" opacity={0.85}>
+      <Rect x={150} y={44} width={60} height={20} fill="#F5E6CC" />
+      <G fill="#7F1D2D" opacity={0.85}>
         {windows}
         <Rect x={166} y={120} width={28} height={50} rx={2} />
       </G>
-      <Circle cx={36} cy={196} r={44} fill="#244A5A" />
-      <Circle cx={334} cy={200} r={38} fill="#244A5A" />
-      <Rect y={168} width={360} height={32} fill="#1E3A8A" opacity={0.35} />
+      <Circle cx={36} cy={196} r={44} fill="#5A1220" />
+      <Circle cx={334} cy={200} r={38} fill="#5A1220" />
+      <Rect y={168} width={360} height={32} fill="#7F1D2D" opacity={0.35} />
       {shade ? <Rect width={360} height={200} fill={`url(#${fade})`} /> : null}
     </Svg>
   );
@@ -85,7 +85,7 @@ export function TrainingArt({ tone }: { tone: Tone }) {
         <Rect x={152} y={50} width={80} height={5} rx={2.5} />
         <Rect x={152} y={62} width={64} height={5} rx={2.5} />
       </G>
-      <G fill="#0B1F4D" opacity={0.45}>
+      <G fill="#2B0A10" opacity={0.45}>
         {[100, 128, 156, 184, 212, 240].map((x) => (
           <Circle key={x} cx={x + 6} cy={110} r={12} />
         ))}
