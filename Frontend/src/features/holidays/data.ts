@@ -1,6 +1,6 @@
 /**
- * Holidays for 2027 from the Government of Andhra Pradesh notification
- * G.O.Rt.No.2231, GA (Poll.B) Department, dated 30-11-2026.
+ * Holidays for 2027 as adopted by APTRANSCO in T.O.O (Addl.Secy.-Per) Ms.No.4564, dated 04-12-2026,
+ * which adopts Government of Andhra Pradesh G.O.Rt.No.2231, GA (Political.B) Department, dt. 30-11-2026.
  * Annexure-I lists general holidays; Annexure-II lists optional holidays.
  */
 export type HolidayKind = 'general' | 'optional';
@@ -15,9 +15,10 @@ export interface Holiday {
 }
 
 export const HOLIDAY_GO = {
-  reference: 'G.O.Rt.No.2231, GA (Poll.B) Dept., dt. 30-11-2026',
+  reference: 'APTRANSCO T.O.O (Addl.Secy.-Per) Ms.No.4564, dt. 04-12-2026',
+  adopts: 'G.O.Rt.No.2231, GA (Political.B) Dept., dt. 30-11-2026',
   /** Served by the backend from Backend/assets/public. */
-  pdfPath: '/files/ap-general-holidays-2027.pdf',
+  pdfPath: '/files/aptransco-holidays-2027.pdf',
   maxOptionalHolidays: 5,
 } as const;
 

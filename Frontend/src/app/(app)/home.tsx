@@ -27,7 +27,7 @@ import {
   MISSION,
   TRAININGS,
 } from '@/features/content/data';
-import { MEMBERS, memberTone, type Member } from '@/features/organisation/data';
+import { COMPANY_BODY, isNamed, memberTone, STATE_BODY, type NamedMember } from '@/features/organisation/data';
 import { cardStyle, colors, radius, sizes, spacing } from '@/theme';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -44,8 +44,9 @@ function greetingFor(date: Date) {
 }
 
 /** President and Secretary of APEDAEWA. */
-const LEADERS = MEMBERS.filter((member) => member.officeBearer).slice(0, 2);
-const HEADS = MEMBERS.filter((member) => member.role === 'Vice President');
+const LEADERS = STATE_BODY.slice(0, 2);
+/** Company Body bearers whose names are known. */
+const HEADS = Object.values(COMPANY_BODY).flat().filter(isNamed);
 const NEXT_TRAINING = TRAININGS[0];
 
 export default function HomeScreen() {
@@ -111,14 +112,14 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
-          <SectionLabel label="Office Bearers" rule={false} />
+          <SectionLabel label="State Body" rule={false} />
           <View style={styles.leaderRow}>
             {LEADERS.map((person) => (
               <LeaderCard key={person.id} person={person} />
             ))}
           </View>
 
-          <SectionLabel label="Vice Presidents" rule={false} />
+          <SectionLabel label="Company Body" rule={false} />
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -207,8 +208,8 @@ export default function HomeScreen() {
 
           <ExploreCard
             icon="calendar"
-            title="Holiday Calendar"
-            right={<ArrowLink label="View all" onPress={() => router.push('/calendar')} />}>
+            title="APTRANSCO Calendar"
+            right={<ArrowLink label="View all" onPress={() => router.push('/aptransco-calendar')} />}>
             <View style={styles.holidayRow}>
               {nextHolidays().map((holiday, index) => {
                 const featured = index === 0;
@@ -298,7 +299,7 @@ function BannerCarousel() {
   );
 }
 
-function LeaderCard({ person }: { person: Member }) {
+function LeaderCard({ person }: { person: NamedMember }) {
   return (
     <View style={styles.leaderCard}>
       <Avatar name={person.name} tone={memberTone(person)} photo={person.photo} initialsSize={34} style={styles.leaderPhoto} />
@@ -314,7 +315,7 @@ function LeaderCard({ person }: { person: Member }) {
   );
 }
 
-function HeadCard({ person }: { person: Member }) {
+function HeadCard({ person }: { person: NamedMember }) {
   return (
     <View style={styles.headCard}>
       <Avatar name={person.name} tone={memberTone(person)} photo={person.photo} initialsSize={18} style={styles.headPhoto} />

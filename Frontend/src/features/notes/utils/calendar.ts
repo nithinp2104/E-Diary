@@ -70,3 +70,8 @@ export function todayKey(): string {
   const now = new Date();
   return toDateKey(now.getFullYear(), now.getMonth(), now.getDate());
 }
+
+/** Month (0-based) to open first: the current month when today is in `year`, else January. */
+export function initialMonth(today: string, year = 2027): number {
+  return today.startsWith(`${year}-`) ? Number(today.slice(5, 7)) - 1 : 0;
+}

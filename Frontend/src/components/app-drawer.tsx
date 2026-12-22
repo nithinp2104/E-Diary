@@ -26,7 +26,7 @@ const MENU: MenuItem[] = [
   { label: 'Our Trainings', icon: 'graduation', href: '/trainings' },
   { label: 'Departments', icon: 'building', href: '/departments' },
   { label: 'GOs & Announcements', icon: 'fileText', badge: String(ANNOUNCEMENTS.length) },
-  { label: 'Holiday Calendar', icon: 'calendar', href: '/calendar' },
+  { label: 'APTRANSCO Calendar', icon: 'calendar', href: '/aptransco-calendar' },
 ];
 
 const ANIMATION_MS = 220;

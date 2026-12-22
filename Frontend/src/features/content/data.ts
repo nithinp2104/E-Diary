@@ -11,7 +11,8 @@ export const ORGANISATION_NAME = 'Deccan Public Services Institute';
 
 export function getInitials(name: string): string {
   const parts = name
-    .replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, '')
+    .replace(/^(dr|mr|mrs|ms|prof|sri|smt|kum)\.?\s+/i, '')
+    .replace(/\s+garu$/i, '')
     .split(/\s+/)
     .filter(Boolean);
   const first = parts[0]?.charAt(0) ?? '';

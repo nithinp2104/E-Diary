@@ -1,72 +1,111 @@
-import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View, type ScrollViewInstance } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRef, useState, type ReactNode } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+  type ScrollViewInstance,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Avatar } from '@/components/avatar';
-import { Icon } from '@/components/icon';
-import { AppText, FilterChips, ScreenHeader, SectionLabel } from '@/components/ui';
+import { Avatar } from "@/components/avatar";
+import { Icon } from "@/components/icon";
+import {
+  AppText,
+  FilterChips,
+  ScreenHeader,
+  SectionLabel,
+} from "@/components/ui";
 import {
   ASSOCIATION,
-  BODIES,
-  MEMBERS,
+  COMPANY_BODY,
+  companyFilledCount,
   memberTone,
+  OTHER_MEMBERS,
+  STATE_BODY,
   UTILITIES,
-  type Body,
   type Member,
+  type NamedMember,
   type Utility,
-} from '@/features/organisation/data';
-import { colors, radius, sizes, spacing, tones, typography } from '@/theme';
+} from "@/features/organisation/data";
+import { colors, radius, sizes, spacing, tones, typography } from "@/theme";
 
-type Filter = 'all' | Utility;
+type Filter = "all" | Utility;
+type SectionId = "state" | "company" | "other";
 
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All' },
+  { id: "all", label: "All" },
   ...UTILITIES.map((utility) => ({ id: utility.id, label: utility.id })),
 ];
 
 const PER_ROW = 3;
 
-/** Splits members into rows of three, padding the last row so tiles keep equal widths. */
-function toRows(members: Member[]): (Member | null)[][] {
-  const rows: (Member | null)[][] = [];
-  for (let i = 0; i < members.length; i += PER_ROW) {
-    const row: (Member | null)[] = members.slice(i, i + PER_ROW);
+function toRows<T>(items: T[]): (T | null)[][] {
+  const rows: (T | null)[][] = [];
+  for (let i = 0; i < items.length; i += PER_ROW) {
+    const row: (T | null)[] = items.slice(i, i + PER_ROW);
     while (row.length < PER_ROW) row.push(null);
     rows.push(row);
   }
   return rows;
 }
 
-function matches(member: Member, filter: Filter, query: string) {
-  if (filter !== 'all' && member.utility !== filter) return false;
+function matchesQuery(
+  position: { name?: string; role: string; utility?: Utility },
+  query: string,
+) {
   if (!query) return true;
-  return `${member.name} ${member.role} ${member.utility ?? ''}`.toLowerCase().includes(query);
+  return `${position.name ?? ""} ${position.role} ${position.utility ?? ""}`
+    .toLowerCase()
+    .includes(query);
 }
-
-const countIn = (body: Body) => MEMBERS.filter((member) => member.body === body).length;
 
 export default function OrganisationScreen() {
   const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const sectionY = useRef<Partial<Record<Body, number>>>({});
-  const [filter, setFilter] = useState<Filter>('all');
-  const [search, setSearch] = useState('');
+  const sectionY = useRef<Partial<Record<SectionId, number>>>({});
+  const [filter, setFilter] = useState<Filter>("all");
+  const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
 
-  const visible = MEMBERS.filter((member) => matches(member, filter, query));
-  const officeBearers = visible.filter((member) => member.officeBearer);
-  const president = officeBearers.find((member) => member.id === 'president');
-  const otherBearers = officeBearers.filter((member) => member.id !== 'president');
-  const byBody = (body: Body) => visible.filter((member) => member.body === body && !member.officeBearer);
+  const utilities = UTILITIES.filter(
+    (utility) => filter === "all" || filter === utility.id,
+  );
+  const bearers =
+    filter === "all"
+      ? STATE_BODY.filter((member) => matchesQuery(member, query))
+      : [];
 
-  const jumpTo = (body: Body) => {
-    const y = sectionY.current[body];
-    if (y !== undefined) scrollRef.current?.scrollTo({ y: y - spacing.md, animated: true });
+  const groupsFor = (positionsOf: (utility: Utility) => Member[]) =>
+    utilities
+      .map((utility) => ({
+        utility,
+        positions: positionsOf(utility.id).filter((p) =>
+          matchesQuery(p, query),
+        ),
+      }))
+      .filter((group) => group.positions.length > 0);
+
+  const companyGroups = groupsFor((id) => COMPANY_BODY[id]);
+  const otherGroups = groupsFor((id) =>
+    OTHER_MEMBERS.filter((member) => member.utility === id),
+  );
+  const nothingFound =
+    bearers.length + companyGroups.length + otherGroups.length === 0;
+
+  const jumpTo = (section: SectionId) => {
+    const y = sectionY.current[section];
+    if (y !== undefined)
+      scrollRef.current?.scrollTo({ y: y - spacing.md, animated: true });
   };
 
   return (
     <View style={styles.root}>
-      <ScreenHeader title="Our Organisation" subtitle={`${ASSOCIATION.shortName} · ${ASSOCIATION.registration}`}>
+      <ScreenHeader
+        title="Our Organisation"
+        subtitle={`${ASSOCIATION.shortName} · ${ASSOCIATION.registration}`}
+      >
         <View style={styles.search}>
           <Icon name="search" size={20} color={colors.textMuted} />
           <TextInput
@@ -85,9 +124,13 @@ export default function OrganisationScreen() {
 
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + spacing.xxl }]}
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingBottom: insets.bottom + spacing.xxl },
+        ]}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.intro}>
           <View style={styles.introDecor} />
           <AppText variant="overline" color="onPrimaryMuted">
@@ -104,36 +147,58 @@ export default function OrganisationScreen() {
           </View>
         </View>
 
-        <OrgStructure onSelectBody={jumpTo} filter={filter} onSelectUtility={setFilter} />
+        <OrgStructure
+          filter={filter}
+          onSelectUtility={setFilter}
+          onSelectSection={jumpTo}
+        />
 
-        {/* Central body */}
-        <BodySection body="central" onLayoutY={(y) => (sectionY.current.central = y)}>
-          {officeBearers.length > 0 ? (
-            <View style={styles.group}>
-              <SectionLabel label="Office Bearers" />
-              {president ? <FeaturedBearer member={president} /> : null}
-              {otherBearers.length > 0 ? (
-                <View style={styles.row}>
-                  {otherBearers.map((member) => (
-                    <BearerCard key={member.id} member={member} />
-                  ))}
-                  {otherBearers.length === 1 ? <View style={styles.flex} /> : null}
-                </View>
-              ) : null}
-            </View>
-          ) : null}
-          <MemberGroup label="Vice Presidents" members={byBody('central')} />
-        </BodySection>
+        {bearers.length > 0 ? (
+          <Section
+            number={1}
+            title="State Body"
+            subtitle="State office bearers of the association"
+            onLayoutY={(y) => (sectionY.current.state = y)}
+          >
+            <OfficeBearers members={bearers} />
+          </Section>
+        ) : null}
 
-        <BodySection body="state" onLayoutY={(y) => (sectionY.current.state = y)}>
-          <MemberGroup label="Joint Secretaries" members={byBody('state')} />
-        </BodySection>
+        {companyGroups.length > 0 ? (
+          <Section
+            number={2}
+            title="Company Body"
+            subtitle="President, Secretary and Treasurer of each power utility"
+            onLayoutY={(y) => (sectionY.current.company = y)}
+          >
+            {companyGroups.map((group) => (
+              <UtilityCard
+                key={group.utility.id}
+                utility={group.utility.id}
+                members={group.positions}
+              />
+            ))}
+          </Section>
+        ) : null}
 
-        <BodySection body="local" onLayoutY={(y) => (sectionY.current.local = y)}>
-          <MemberGroup label="Executive Members" members={byBody('local')} />
-        </BodySection>
+        {otherGroups.length > 0 ? (
+          <Section
+            number={3}
+            title="Other Members"
+            subtitle="Vice Presidents, Joint Secretaries and Executive Members"
+            onLayoutY={(y) => (sectionY.current.other = y)}
+          >
+            {otherGroups.map((group) => (
+              <UtilityCard
+                key={group.utility.id}
+                utility={group.utility.id}
+                members={group.positions}
+              />
+            ))}
+          </Section>
+        ) : null}
 
-        {visible.length === 0 ? (
+        {nothingFound ? (
           <View style={styles.empty}>
             <AppText variant="bodyStrong" align="center">
               No one matches “{search.trim() || filter}”
@@ -145,122 +210,191 @@ export default function OrganisationScreen() {
         ) : null}
 
         <AppText variant="caption" color="textMuted" align="center">
-          As per the {ASSOCIATION.shortName} letterhead dated 23.10.2026 · photos to be added
+          Names and photos will be updated as they are announced
         </AppText>
       </ScrollView>
     </View>
   );
 }
 
-/** Three-tier chart: Central → State → Local body, then the utilities the bearers come from. */
+/** APEDAEWA → State Body and Company Body, each spanning the five power utilities. */
 function OrgStructure({
-  onSelectBody,
   filter,
   onSelectUtility,
+  onSelectSection,
 }: {
-  onSelectBody: (body: Body) => void;
   filter: Filter;
   onSelectUtility: (filter: Filter) => void;
+  onSelectSection: (section: SectionId) => void;
 }) {
+  const company = companyFilledCount();
+
   return (
     <View style={styles.structureCard}>
       <AppText variant="overline" color="primary">
         Organisation structure
       </AppText>
 
-      <View style={styles.tiers}>
-        {BODIES.map((body, index) => (
-          <View key={body.id} style={styles.tierWrap}>
-            {index > 0 ? <View style={styles.connector} /> : null}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${body.title}: ${body.subtitle}. Jump to section`}
-              onPress={() => onSelectBody(body.id)}
-              style={({ pressed }) => [styles.tier, styles[`tier_${body.id}`], pressed && styles.pressed]}>
-              <View style={[styles.tierStep, body.id === 'central' && styles.tierStepCentral]}>
-                <AppText variant="label" style={body.id === 'central' ? styles.onAccent : styles.onPrimary}>
-                  {index + 1}
-                </AppText>
-              </View>
-              <View style={styles.flex}>
-                <AppText variant="bodyStrong" style={body.id === 'local' ? undefined : styles.onPrimary}>
-                  {body.title}
-                </AppText>
-                <AppText variant="caption" style={body.id === 'local' ? styles.tierSubtitleLight : styles.tierSubtitle}>
-                  {body.subtitle}
-                </AppText>
-              </View>
-              <View style={[styles.countPill, body.id === 'local' && styles.countPillLight]}>
-                <AppText variant="caption" style={[styles.countText, body.id === 'local' && styles.countTextLight]}>
-                  {countIn(body.id)}
-                </AppText>
-              </View>
-            </Pressable>
-          </View>
-        ))}
+      <View style={styles.rootNode}>
+        <AppText variant="label" style={styles.onAccent}>
+          {ASSOCIATION.shortName}
+        </AppText>
       </View>
 
-      <View style={styles.utilityBlock}>
-        <AppText variant="caption" color="textSecondary" align="center">
-          State body bearers of {ASSOCIATION.shortName} from
-        </AppText>
-        <View style={styles.utilityRow}>
-          {UTILITIES.map((utility) => {
-            const palette = tones[utility.tone];
-            const selected = filter === utility.id;
-            const count = MEMBERS.filter((member) => member.utility === utility.id).length;
-            return (
-              <Pressable
-                key={utility.id}
-                accessibilityRole="button"
-                accessibilityLabel={`${utility.id}, ${utility.name}, ${count} members. Show only ${utility.id}`}
-                accessibilityState={{ selected }}
-                onPress={() => onSelectUtility(selected ? 'all' : utility.id)}
-                style={({ pressed }) => [
-                  styles.utility,
-                  { backgroundColor: selected ? palette.solid : palette.from, borderColor: palette.to },
-                  pressed && styles.pressed,
-                ]}>
-                <AppText variant="caption" style={[styles.utilityName, { color: selected ? colors.onPrimary : palette.fg }]}>
-                  {utility.id}
-                </AppText>
-                <AppText variant="caption" style={{ color: selected ? colors.onPrimary : palette.fg }}>
-                  {count}
-                </AppText>
-              </Pressable>
-            );
-          })}
-        </View>
+      <StructureTier
+        number={1}
+        title="State Body"
+        roles={STATE_BODY.map((member) => member.role)}
+        filledLabel={`${STATE_BODY.length} members`}
+        variant="state"
+        filter={filter}
+        onSelectUtility={onSelectUtility}
+        onPress={() => onSelectSection("state")}
+      />
+      <StructureTier
+        number={2}
+        title="Company Body"
+        roles={["President", "Secretary", "Treasurer"]}
+        filledLabel={`${company.filled}/${company.total} filled`}
+        variant="company"
+        filter={filter}
+        onSelectUtility={onSelectUtility}
+        onPress={() => onSelectSection("company")}
+      />
+    </View>
+  );
+}
+
+function StructureTier({
+  number,
+  title,
+  roles,
+  filledLabel,
+  variant,
+  filter,
+  onSelectUtility,
+  onPress,
+}: {
+  number: number;
+  title: string;
+  roles: readonly string[];
+  filledLabel: string;
+  variant: "state" | "company";
+  filter: Filter;
+  onSelectUtility: (filter: Filter) => void;
+  onPress: () => void;
+}) {
+  const dark = variant === "state";
+  return (
+    <View style={styles.tierWrap}>
+      <View style={styles.connector} />
+      <View style={[styles.tier, dark ? styles.tierState : styles.tierCompany]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${title}: ${roles.join(", ")}. Jump to section`}
+          onPress={onPress}
+          style={({ pressed }) => [styles.tierHead, pressed && styles.pressed]}
+        >
+          <View style={[styles.tierStep, !dark && styles.tierStepLight]}>
+            <AppText
+              variant="label"
+              style={dark ? styles.onAccent : styles.onPrimary}
+            >
+              {number}
+            </AppText>
+          </View>
+          <View style={styles.flex}>
+            <AppText
+              variant="bodyStrong"
+              style={dark ? styles.onPrimary : undefined}
+            >
+              {title}
+            </AppText>
+            <AppText
+              variant="caption"
+              style={dark ? styles.tierSubtitle : styles.tierSubtitleLight}
+            >
+              {roles.join(" · ")}
+            </AppText>
+          </View>
+          <AppText
+            variant="caption"
+            style={dark ? styles.tierSubtitle : styles.tierSubtitleLight}
+          >
+            {filledLabel}
+          </AppText>
+        </Pressable>
+
+        {variant === "company" ? (
+          <View style={styles.utilityRow}>
+            {UTILITIES.map((utility) => {
+              const palette = tones[utility.tone];
+              const selected = filter === utility.id;
+              return (
+                <Pressable
+                  key={utility.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${title}, ${utility.id}. Show only ${utility.id}`}
+                  accessibilityState={{ selected }}
+                  onPress={() => onSelectUtility(selected ? "all" : utility.id)}
+                  style={({ pressed }) => [
+                    styles.utility,
+                    {
+                      backgroundColor: selected ? palette.solid : palette.from,
+                      borderColor: palette.to,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                >
+                  <AppText
+                    variant="caption"
+                    style={[
+                      styles.utilityName,
+                      { color: selected ? colors.onPrimary : palette.fg },
+                    ]}
+                  >
+                    {utility.id}
+                  </AppText>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
       </View>
     </View>
   );
 }
 
-function BodySection({
-  body,
+function Section({
+  number,
+  title,
+  subtitle,
   onLayoutY,
   children,
 }: {
-  body: Body;
+  number: number;
+  title: string;
+  subtitle: string;
   onLayoutY: (y: number) => void;
   children: ReactNode;
 }) {
-  const info = BODIES.find((item) => item.id === body)!;
-  const index = BODIES.indexOf(info);
   return (
-    <View style={styles.bodySection} onLayout={(event) => onLayoutY(event.nativeEvent.layout.y)}>
-      <View style={styles.bodyHeader}>
-        <View style={styles.bodyNumber}>
+    <View
+      style={styles.section}
+      onLayout={(event) => onLayoutY(event.nativeEvent.layout.y)}
+    >
+      <View style={styles.sectionHeader}>
+        <View style={styles.sectionNumber}>
           <AppText variant="label" style={styles.onAccent}>
-            {index + 1}
+            {number}
           </AppText>
         </View>
         <View style={styles.flex}>
           <AppText variant="title" accessibilityRole="header">
-            {info.title}
+            {title}
           </AppText>
           <AppText variant="caption" color="textSecondary">
-            {info.subtitle}
+            {subtitle}
           </AppText>
         </View>
       </View>
@@ -269,16 +403,58 @@ function BodySection({
   );
 }
 
-function MemberGroup({ label, members }: { label: string; members: Member[] }) {
-  if (members.length === 0) return null;
+/** President featured, then the remaining association bearers side by side. */
+function OfficeBearers({ members }: { members: NamedMember[] }) {
+  const president = members.find((member) => member.role === "State President");
+  const others = members.filter((member) => member !== president);
   return (
     <View style={styles.group}>
-      <SectionLabel label={`${label} · ${members.length}`} />
-      <View style={styles.grid}>
-        {toRows(members).map((row) => (
-          <View key={row.map((member) => member?.id ?? 'gap').join('-')} style={styles.row}>
-            {row.map((member, index) =>
-              member ? <MemberTile key={member.id} member={member} /> : <View key={index} style={styles.flex} />,
+      <SectionLabel label="State Office Bearers" />
+      {president ? <FeaturedBearer member={president} /> : null}
+      {toRows(others).map((row, rowIndex) => (
+        <View key={rowIndex} style={styles.row}>
+          {row.map((member, index) =>
+            member ? (
+              <BearerCard key={member.id} member={member} />
+            ) : (
+              <View key={index} style={styles.flex} />
+            ),
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** One utility's positions under a coloured band. */
+function UtilityCard({
+  utility,
+  members,
+}: {
+  utility: Utility;
+  members: Member[];
+}) {
+  const info = UTILITIES.find((item) => item.id === utility)!;
+  const palette = tones[info.tone];
+  return (
+    <View style={styles.utilityCard}>
+      <View style={[styles.utilityBand, { backgroundColor: palette.solid }]}>
+        <AppText variant="bodyStrong" color="onPrimary">
+          {utility}
+        </AppText>
+        <AppText variant="caption" style={styles.bandName} numberOfLines={1}>
+          {info.name}
+        </AppText>
+      </View>
+      <View style={styles.utilityGrid}>
+        {toRows(members).map((row, rowIndex) => (
+          <View key={rowIndex} style={styles.row}>
+            {row.map((position, index) =>
+              position ? (
+                <PositionTile key={position.id} position={position} />
+              ) : (
+                <View key={index} style={styles.flex} />
+              ),
             )}
           </View>
         ))}
@@ -287,21 +463,67 @@ function MemberGroup({ label, members }: { label: string; members: Member[] }) {
   );
 }
 
-function UtilityTag({ utility }: { utility: Utility }) {
-  const palette = tones[UTILITIES.find((item) => item.id === utility)!.tone];
+function PositionTile({ position }: { position: Member }) {
+  if (!position.name) {
+    return (
+      <View
+        style={[styles.tile, styles.tileEmpty]}
+        accessible
+        accessibilityLabel={`${position.role}: to be updated`}
+      >
+        <View style={styles.emptyPhoto}>
+          <Icon name="user" size={28} color={colors.textDisabled} />
+        </View>
+        <View style={styles.tileText}>
+          <AppText variant="caption" style={styles.roleText} numberOfLines={2}>
+            {position.role}
+          </AppText>
+          <AppText variant="caption" color="textMuted">
+            To be updated
+          </AppText>
+        </View>
+      </View>
+    );
+  }
   return (
-    <View style={[styles.tag, { backgroundColor: palette.from }]}>
-      <AppText variant="caption" style={[styles.tagText, { color: palette.fg }]}>
-        {utility}
-      </AppText>
+    <View
+      style={styles.tile}
+      accessible
+      accessibilityLabel={`${position.name}, ${position.role}`}
+    >
+      <Avatar
+        name={position.name}
+        tone={memberTone(position)}
+        photo={position.photo}
+        initialsSize={22}
+        style={styles.photo}
+      />
+      <View style={styles.tileText}>
+        <AppText variant="caption" style={styles.roleText} numberOfLines={2}>
+          {position.role}
+        </AppText>
+        <AppText variant="label" numberOfLines={2} style={styles.name}>
+          {position.name}
+        </AppText>
+      </View>
     </View>
   );
 }
 
-function FeaturedBearer({ member }: { member: Member }) {
+function FeaturedBearer({ member }: { member: NamedMember }) {
   return (
-    <View style={styles.featured} accessible accessibilityLabel={`${member.name}, ${member.role}`}>
-      <Avatar name={member.name} tone="gold" photo={member.photo} initialsSize={30} style={styles.featuredPhoto} />
+    <View
+      style={styles.featured}
+      accessible
+      accessibilityLabel={`${member.name}, ${member.role}`}
+    >
+      <Avatar
+        name={member.name}
+        tone="gold"
+        photo={member.photo}
+        initialsSize={30}
+        style={styles.featuredPhoto}
+      />
       <View style={styles.featuredText}>
         <View style={styles.rolePill}>
           <Icon name="userCheck" size={14} color={colors.onAccent} />
@@ -313,17 +535,27 @@ function FeaturedBearer({ member }: { member: Member }) {
           {member.name}
         </AppText>
         <AppText variant="caption" color="onPrimaryMuted">
-          State President · {ASSOCIATION.shortName}
+          {ASSOCIATION.shortName}
         </AppText>
       </View>
     </View>
   );
 }
 
-function BearerCard({ member }: { member: Member }) {
+function BearerCard({ member }: { member: NamedMember }) {
   return (
-    <View style={styles.bearer} accessible accessibilityLabel={`${member.name}, ${member.role}`}>
-      <Avatar name={member.name} tone={memberTone(member)} photo={member.photo} initialsSize={26} style={styles.bearerPhoto} />
+    <View
+      style={styles.bearer}
+      accessible
+      accessibilityLabel={`${member.name}, ${member.role}`}
+    >
+      <Avatar
+        name={member.name}
+        tone={memberTone(member)}
+        photo={member.photo}
+        initialsSize={26}
+        style={styles.bearerPhoto}
+      />
       <View style={styles.tileText}>
         <AppText variant="overline" color="primary">
           {member.role}
@@ -336,25 +568,8 @@ function BearerCard({ member }: { member: Member }) {
   );
 }
 
-function MemberTile({ member }: { member: Member }) {
-  return (
-    <View style={styles.tile} accessible accessibilityLabel={`${member.name}, ${member.role}, ${member.utility ?? ''}`}>
-      <Avatar name={member.name} tone={memberTone(member)} photo={member.photo} initialsSize={24} style={styles.photo} />
-      <View style={styles.tileText}>
-        <AppText variant="label" numberOfLines={2} style={styles.name}>
-          {member.name}
-        </AppText>
-        <AppText variant="caption" color="textSecondary" numberOfLines={1}>
-          {member.role}
-        </AppText>
-        {member.utility ? <UtilityTag utility={member.utility} /> : null}
-      </View>
-    </View>
-  );
-}
-
 const PAGE = spacing.xl;
-const GAP = spacing.md;
+const GAP = spacing.sm;
 
 const styles = StyleSheet.create({
   root: {
@@ -374,8 +589,8 @@ const styles = StyleSheet.create({
     color: colors.onAccent,
   },
   search: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.sm,
     height: sizes.minTouchTarget + spacing.xs,
     paddingHorizontal: spacing.md,
@@ -389,9 +604,9 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   scroll: {
-    width: '100%',
+    width: "100%",
     maxWidth: sizes.maxContentWidth + PAGE * 2,
-    alignSelf: 'center',
+    alignSelf: "center",
     padding: PAGE,
     gap: spacing.xxl,
   },
@@ -401,10 +616,10 @@ const styles = StyleSheet.create({
     borderRadius: radius.xl,
     padding: spacing.xl,
     gap: spacing.xs,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   introDecor: {
-    position: 'absolute',
+    position: "absolute",
     width: 180,
     height: 180,
     top: -80,
@@ -413,8 +628,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.heroDecor,
   },
   introMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.xs,
     marginTop: spacing.xs,
   },
@@ -425,14 +640,18 @@ const styles = StyleSheet.create({
     borderWidth: sizes.borderWidth,
     borderColor: colors.border,
     padding: spacing.lg,
-    gap: spacing.md,
+    alignItems: "center",
   },
-  tiers: {
-    alignItems: 'center',
+  rootNode: {
+    marginTop: spacing.md,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
   },
   tierWrap: {
-    width: '100%',
-    alignItems: 'center',
+    width: "100%",
+    alignItems: "center",
   },
   connector: {
     width: 2,
@@ -440,36 +659,34 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent,
   },
   tier: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
+    width: "100%",
     borderRadius: radius.lg,
+    padding: spacing.md,
+    gap: spacing.md,
   },
-  tier_central: {
-    width: '100%',
-    backgroundColor: colors.heroDeep,
-  },
-  tier_state: {
-    width: '92%',
+  tierState: {
     backgroundColor: colors.primary,
   },
-  tier_local: {
-    width: '84%',
+  tierCompany: {
     backgroundColor: colors.accentSoft,
     borderWidth: sizes.borderWidth,
     borderColor: colors.accentBorder,
+  },
+  tierHead: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
   },
   tierStep: {
     width: 28,
     height: 28,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tierStepCentral: {
     backgroundColor: colors.accent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tierStepLight: {
+    backgroundColor: colors.primary,
   },
   tierSubtitle: {
     color: colors.onPrimaryMuted,
@@ -477,79 +694,107 @@ const styles = StyleSheet.create({
   tierSubtitleLight: {
     color: colors.textSecondary,
   },
-  countPill: {
-    minWidth: 28,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-  },
-  countPillLight: {
-    backgroundColor: colors.primary,
-  },
-  countText: {
-    color: colors.onAccent,
-    fontWeight: '700',
-  },
-  countTextLight: {
-    color: colors.onPrimary,
-  },
-  utilityBlock: {
-    gap: spacing.sm,
-    paddingTop: spacing.md,
-    borderTopWidth: sizes.borderWidth,
-    borderTopColor: colors.border,
-  },
   utilityRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: spacing.sm,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: spacing.xs,
   },
   utility: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    minHeight: 32,
-    paddingHorizontal: spacing.md,
+    minHeight: 30,
+    justifyContent: "center",
+    paddingHorizontal: spacing.sm,
     borderRadius: radius.pill,
     borderWidth: sizes.borderWidth,
   },
   utilityName: {
-    fontWeight: '700',
+    fontWeight: "700",
+    fontSize: 11,
   },
 
-  bodySection: {
+  section: {
     gap: spacing.lg,
   },
-  bodyHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.md,
   },
-  bodyNumber: {
+  sectionNumber: {
     width: 36,
     height: 36,
     borderRadius: radius.md,
     backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   group: {
     gap: spacing.md,
   },
-  grid: {
-    gap: GAP,
-  },
   row: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: GAP,
   },
 
+  utilityCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: sizes.borderWidth,
+    borderColor: colors.border,
+    overflow: "hidden",
+  },
+  utilityBand: {
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
+  bandName: {
+    color: "rgba(255, 255, 255, 0.85)",
+  },
+  utilityGrid: {
+    padding: spacing.sm,
+    gap: GAP,
+  },
+
+  tile: {
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: sizes.borderWidth,
+    borderColor: colors.border,
+    overflow: "hidden",
+  },
+  tileEmpty: {
+    backgroundColor: colors.surfaceMuted,
+    borderStyle: "dashed",
+    borderColor: colors.borderStrong,
+  },
+  photo: {
+    width: "100%",
+    aspectRatio: 4 / 5,
+  },
+  emptyPhoto: {
+    width: "100%",
+    aspectRatio: 4 / 5,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.background,
+  },
+  tileText: {
+    padding: spacing.sm,
+    gap: spacing.xxs,
+  },
+  roleText: {
+    color: colors.primary,
+    fontWeight: "700",
+  },
+  name: {
+    fontSize: 13,
+    lineHeight: 17,
+  },
+
   featured: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.lg,
     padding: spacing.lg,
     borderRadius: radius.lg,
@@ -567,9 +812,9 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   rolePill: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.xs,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xxs,
@@ -578,7 +823,7 @@ const styles = StyleSheet.create({
   },
   rolePillText: {
     color: colors.onAccent,
-    fontWeight: '700',
+    fontWeight: "700",
     letterSpacing: 0.6,
   },
   bearer: {
@@ -587,45 +832,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: sizes.borderWidth,
     borderColor: colors.border,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   bearerPhoto: {
-    width: '100%',
+    width: "100%",
     aspectRatio: 1,
-  },
-
-  tile: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: sizes.borderWidth,
-    borderColor: colors.border,
-    overflow: 'hidden',
-  },
-  photo: {
-    width: '100%',
-    aspectRatio: 4 / 5,
-  },
-  tileText: {
-    padding: spacing.sm,
-    gap: spacing.xxs,
-  },
-  name: {
-    fontSize: 13,
-    lineHeight: 17,
-  },
-  tag: {
-    alignSelf: 'flex-start',
-    marginTop: spacing.xxs,
-    paddingHorizontal: spacing.xs + 2,
-    paddingVertical: 1,
-    borderRadius: radius.sm,
-  },
-  tagText: {
-    fontSize: 10,
-    lineHeight: 14,
-    fontWeight: '700',
-    letterSpacing: 0.3,
   },
   empty: {
     paddingVertical: spacing.huge,

@@ -1,9 +1,12 @@
 /**
- * Andhra Pradesh Electricity Differently Abled Employees Welfare Association (APEDAEWA),
- * office bearers as listed on the association letterhead dated 23.10.2026.
+ * Andhra Pradesh Electricity Differently Abled Employees Welfare Association (APEDAEWA).
  *
- * Photos: put a square-ish JPG/PNG in `assets/images/members/` and set `photo` on the member,
- * e.g. `photo: require('@/../assets/images/members/sai-baba.jpg')`. Initials show until then.
+ * Structure:
+ *   State Body   → the association's state office bearers
+ *   Company Body → each power utility's President, Secretary and Treasurer
+ *
+ * Positions without a `name` show "To be updated". For a photo, put a JPG/PNG in
+ * `assets/images/members/` and set `photo: require('@/../assets/images/members/<file>.jpg')`.
  */
 import type { Tone } from '@/theme';
 
@@ -14,71 +17,105 @@ export const ASSOCIATION = {
   place: 'Nellore, Andhra Pradesh',
 } as const;
 
-export type Utility = 'APTRANSCO' | 'APGENCO' | 'APEPDCL' | 'APCPDCL' | 'APSPDCL';
+export type Utility = 'APTRANSCO' | 'APSPDCL' | 'APEPDCL' | 'APCPDCL' | 'APGENCO';
 
 export const UTILITIES: { id: Utility; name: string; tone: Tone }[] = [
-  { id: 'APTRANSCO', name: 'Transmission Corporation of AP', tone: 'maroon' },
-  { id: 'APGENCO', name: 'AP Power Generation Corporation', tone: 'gold' },
-  { id: 'APEPDCL', name: 'Eastern Power Distribution Co.', tone: 'wine' },
-  { id: 'APCPDCL', name: 'Central Power Distribution Co.', tone: 'olive' },
-  { id: 'APSPDCL', name: 'Southern Power Distribution Co.', tone: 'peach' },
+  { id: 'APTRANSCO', name: 'Transmission Corporation of Andhra Pradesh', tone: 'maroon' },
+  { id: 'APSPDCL', name: 'Southern Power Distribution Company of AP', tone: 'peach' },
+  { id: 'APEPDCL', name: 'Eastern Power Distribution Company of AP', tone: 'wine' },
+  { id: 'APCPDCL', name: 'Central Power Distribution Company of AP', tone: 'olive' },
+  { id: 'APGENCO', name: 'Andhra Pradesh Power Generation Corporation', tone: 'gold' },
 ];
 
-export type Body = 'central' | 'state' | 'local';
-
+/** A role and the person holding it. `name` is empty until the person is announced. */
 export interface Member {
   id: string;
-  name: string;
   role: string;
-  body: Body;
-  /** Power utility the member works in; office bearers are listed without one. */
+  name?: string;
   utility?: Utility;
-  /** Office bearers get the larger featured cards. */
-  officeBearer?: boolean;
   /** `require()`d bundled image or a remote URL. */
   photo?: number | string;
 }
 
-export const BODIES: { id: Body; title: string; subtitle: string }[] = [
-  { id: 'central', title: 'Central Body', subtitle: 'President, Secretary, Treasurer and Vice Presidents' },
-  { id: 'state', title: 'State Body', subtitle: 'Joint Secretaries' },
-  { id: 'local', title: 'Local Body', subtitle: 'Executive Members' },
+/** A member whose name is known. */
+export type NamedMember = Member & { name: string };
+
+export const isNamed = (member: Member): member is NamedMember => Boolean(member.name);
+
+/** State office bearers of the association. */
+export const STATE_BODY: NamedMember[] = [
+  { id: 'state-president', name: 'Sri K. Hamza Nawaz Khan', role: 'State President' },
+  { id: 'state-general-secretary', name: 'Sri M. Sai Babu Garu', role: 'State General Secretary' },
+  { id: 'state-treasurer', name: 'Smt. AGVS. Durga Devi', role: 'State Treasurer' },
+  { id: 'state-vice-president', name: 'Sri K.V.V. Nageswara Rao', role: 'Vice President' },
 ];
 
-export const MEMBERS: Member[] = [
-  // Central body: office bearers
-  { id: 'president', name: 'Khazipur Hamza Nawaz Khan', role: 'President', body: 'central', officeBearer: true },
-  { id: 'secretary', name: 'M. Sai Baba', role: 'Secretary', body: 'central', officeBearer: true },
-  { id: 'treasurer', name: 'AGVS. DurgaDevi', role: 'Treasurer', body: 'central', officeBearer: true },
+/** Office bearers of each power utility, roles as notified by the association. */
+export const COMPANY_BODY: Record<Utility, Member[]> = {
+  APTRANSCO: [
+    { id: 'aptransco-president', role: 'President', name: 'Sri T. Kamalakar', utility: 'APTRANSCO' },
+    {
+      id: 'aptransco-secretary-treasurer',
+      role: 'Secretary & Treasurer',
+      name: 'Sri P. Ravi Sankar',
+      utility: 'APTRANSCO',
+    },
+  ],
+  APSPDCL: [
+    { id: 'apspdcl-president', role: 'President', name: 'Sri Sekhar', utility: 'APSPDCL' },
+    { id: 'apspdcl-secretary', role: 'Secretary', name: 'Sri B. Sudhakar', utility: 'APSPDCL' },
+    { id: 'apspdcl-treasurer', role: 'Treasurer', name: 'Kum. Y. Santhi', utility: 'APSPDCL' },
+  ],
+  APEPDCL: [
+    { id: 'apepdcl-president', role: 'President', utility: 'APEPDCL' },
+    { id: 'apepdcl-secretary', role: 'Secretary', utility: 'APEPDCL' },
+    { id: 'apepdcl-treasurer', role: 'Treasurer', utility: 'APEPDCL' },
+  ],
+  APCPDCL: [
+    { id: 'apcpdcl-president', role: 'President', name: 'Sri B. Sai Srinivasulu', utility: 'APCPDCL' },
+    { id: 'apcpdcl-secretary', role: 'Secretary', name: 'Sri K. Gopi', utility: 'APCPDCL' },
+    { id: 'apcpdcl-treasurer', role: 'Treasurer', name: 'Sri V. Siva Shanmukha Rao', utility: 'APCPDCL' },
+  ],
+  APGENCO: [
+    { id: 'apgenco-president', role: 'President', name: 'Sri Sudha Rani', utility: 'APGENCO' },
+    { id: 'apgenco-general-secretary', role: 'General Secretary', name: 'Sri Srinivas', utility: 'APGENCO' },
+    { id: 'apgenco-treasurer', role: 'Treasurer', name: 'Sri A. Govindaiah', utility: 'APGENCO' },
+  ],
+};
 
-  // Central body: vice presidents
-  { id: 'vp-manoj-naidu', name: 'V. Manoj Naidu', role: 'Vice President', body: 'central', utility: 'APTRANSCO' },
-  { id: 'vp-ravi-sankar', name: 'P. Ravi Sankar', role: 'Vice President', body: 'central', utility: 'APTRANSCO' },
-  { id: 'vp-srinivasa-rao-y', name: 'Y. Srinivasa Rao', role: 'Vice President', body: 'central', utility: 'APEPDCL' },
-  { id: 'vp-nageswara-rao', name: 'K.V.V. Nageswara Rao', role: 'Vice President', body: 'central', utility: 'APEPDCL' },
-  { id: 'vp-roja-kumar', name: 'B. Roja Kumar', role: 'Vice President', body: 'central', utility: 'APEPDCL' },
-  { id: 'vp-shanmukha-rao', name: 'V. Shanmukha Rao', role: 'Vice President', body: 'central', utility: 'APCPDCL' },
-  { id: 'vp-hemadri', name: 'R. Hemadri', role: 'Vice President', body: 'central', utility: 'APGENCO' },
+/**
+ * Other bearers from the letterhead dated 23.10.2026 who do not hold a State or Company Body
+ * role above, shown by utility.
+ */
+export const OTHER_MEMBERS: NamedMember[] = [
+  { id: 'vp-manoj-naidu', name: 'V. Manoj Naidu', role: 'Vice President', utility: 'APTRANSCO' },
+  { id: 'js-mahboob-basha', name: 'Bepar Mahboob Basha', role: 'Joint Secretary', utility: 'APTRANSCO' },
 
-  // State body: joint secretaries
-  { id: 'js-krishna-veni', name: 'G. Krishna Veni', role: 'Joint Secretary', body: 'state', utility: 'APSPDCL' },
-  { id: 'js-mahboob-basha', name: 'Bepar Mahboob Basha', role: 'Joint Secretary', body: 'state', utility: 'APTRANSCO' },
-  { id: 'js-siva-rama-krishna', name: 'K.V.V. Siva Rama Krishna', role: 'Joint Secretary', body: 'state', utility: 'APEPDCL' },
-  { id: 'js-sivarama-krishna', name: 'M. Sivarama Krishna', role: 'Joint Secretary', body: 'state', utility: 'APEPDCL' },
-  { id: 'js-srinivasa-rao-v', name: 'V. Srinivasa Rao', role: 'Joint Secretary', body: 'state', utility: 'APGENCO' },
-  { id: 'js-gopi', name: 'K. Gopi', role: 'Joint Secretary', body: 'state', utility: 'APCPDCL' },
+  { id: 'js-krishna-veni', name: 'G. Krishna Veni', role: 'Joint Secretary', utility: 'APSPDCL' },
 
-  // Local body: executive members
-  { id: 'em-mythili', name: 'P. Mythili', role: 'Executive Member', body: 'local', utility: 'APCPDCL' },
-  { id: 'em-lakshmi-sai', name: 'K. Lakshmi Sai', role: 'Executive Member', body: 'local', utility: 'APEPDCL' },
-  { id: 'em-shanthi', name: 'Y. Shanthi', role: 'Executive Member', body: 'local', utility: 'APSPDCL' },
+  { id: 'vp-srinivasa-rao-y', name: 'Y. Srinivasa Rao', role: 'Vice President', utility: 'APEPDCL' },
+  { id: 'vp-roja-kumar', name: 'B. Roja Kumar', role: 'Vice President', utility: 'APEPDCL' },
+  { id: 'js-siva-rama-krishna', name: 'K.V.V. Siva Rama Krishna', role: 'Joint Secretary', utility: 'APEPDCL' },
+  { id: 'js-sivarama-krishna', name: 'M. Sivarama Krishna', role: 'Joint Secretary', utility: 'APEPDCL' },
+  { id: 'em-lakshmi-sai', name: 'K. Lakshmi Sai', role: 'Executive Member', utility: 'APEPDCL' },
+
+  { id: 'em-mythili', name: 'P. Mythili', role: 'Executive Member', utility: 'APCPDCL' },
+
+  { id: 'vp-hemadri', name: 'R. Hemadri', role: 'Vice President', utility: 'APGENCO' },
+  { id: 'js-srinivasa-rao-v', name: 'V. Srinivasa Rao', role: 'Joint Secretary', utility: 'APGENCO' },
 ];
 
 export const UTILITY_TONE: Record<Utility, Tone> = Object.fromEntries(
   UTILITIES.map((utility) => [utility.id, utility.tone]),
 ) as Record<Utility, Tone>;
 
-/** Avatar tint: the member's utility colour, maroon for office bearers. */
-export function memberTone(member: Member): Tone {
+/** Avatar tint: the member's utility colour, maroon for state bearers. */
+export function memberTone(member: { utility?: Utility }): Tone {
   return member.utility ? UTILITY_TONE[member.utility] : 'maroon';
+}
+
+/** Filled positions out of all Company Body positions. */
+export function companyFilledCount(): { filled: number; total: number } {
+  const positions = Object.values(COMPANY_BODY).flat();
+  return { filled: positions.filter(isNamed).length, total: positions.length };
 }
