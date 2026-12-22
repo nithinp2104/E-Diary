@@ -168,7 +168,7 @@ export default function OrganisationScreen() {
           <Section
             number={2}
             title="Company Body"
-            subtitle="President, Secretary and Treasurer of each power utility"
+            subtitle="Office bearers of each power utility"
             onLayoutY={(y) => (sectionY.current.company = y)}
           >
             {companyGroups.map((group) => (
@@ -254,7 +254,7 @@ function OrgStructure({
       <StructureTier
         number={2}
         title="Company Body"
-        roles={["President", "Secretary", "Treasurer"]}
+        roles={["President", "Vice President", "Secretary", "Joint Secretary", "Treasurer"]}
         filledLabel={`${company.filled}/${company.total} filled`}
         variant="company"
         filter={filter}

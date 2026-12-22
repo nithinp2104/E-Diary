@@ -50,20 +50,23 @@ export const STATE_BODY: NamedMember[] = [
   { id: 'state-vice-president', name: 'Sri K.V.V. Nageswara Rao', role: 'Vice President' },
 ];
 
-/** Office bearers of each power utility, roles as notified by the association. */
+/** Office bearers of each power utility: President, Vice President, Secretaries and Treasurer. */
 export const COMPANY_BODY: Record<Utility, Member[]> = {
   APTRANSCO: [
     { id: 'aptransco-president', role: 'President', name: 'Sri T. Kamalakar', utility: 'APTRANSCO' },
+    { id: 'aptransco-vice-president', role: 'Vice President', name: 'V. Manoj Naidu', utility: 'APTRANSCO' },
     {
       id: 'aptransco-secretary-treasurer',
       role: 'Secretary & Treasurer',
       name: 'Sri P. Ravi Sankar',
       utility: 'APTRANSCO',
     },
+    { id: 'aptransco-joint-secretary', role: 'Joint Secretary', name: 'Bepar Mahboob Basha', utility: 'APTRANSCO' },
   ],
   APSPDCL: [
     { id: 'apspdcl-president', role: 'President', name: 'Sri Sekhar', utility: 'APSPDCL' },
     { id: 'apspdcl-secretary', role: 'Secretary', name: 'Sri B. Sudhakar', utility: 'APSPDCL' },
+    { id: 'apspdcl-joint-secretary', role: 'Joint Secretary', name: 'G. Krishna Veni', utility: 'APSPDCL' },
     { id: 'apspdcl-treasurer', role: 'Treasurer', name: 'Kum. Y. Santhi', utility: 'APSPDCL' },
   ],
   APEPDCL: [
@@ -78,7 +81,9 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
   ],
   APGENCO: [
     { id: 'apgenco-president', role: 'President', name: 'Sri Sudha Rani', utility: 'APGENCO' },
+    { id: 'apgenco-vice-president', role: 'Vice President', name: 'R. Hemadri', utility: 'APGENCO' },
     { id: 'apgenco-general-secretary', role: 'General Secretary', name: 'Sri Srinivas', utility: 'APGENCO' },
+    { id: 'apgenco-joint-secretary', role: 'Joint Secretary', name: 'V. Srinivasa Rao', utility: 'APGENCO' },
     { id: 'apgenco-treasurer', role: 'Treasurer', name: 'Sri A. Govindaiah', utility: 'APGENCO' },
   ],
 };
@@ -88,11 +93,6 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
  * role above, shown by utility.
  */
 export const OTHER_MEMBERS: NamedMember[] = [
-  { id: 'vp-manoj-naidu', name: 'V. Manoj Naidu', role: 'Vice President', utility: 'APTRANSCO' },
-  { id: 'js-mahboob-basha', name: 'Bepar Mahboob Basha', role: 'Joint Secretary', utility: 'APTRANSCO' },
-
-  { id: 'js-krishna-veni', name: 'G. Krishna Veni', role: 'Joint Secretary', utility: 'APSPDCL' },
-
   { id: 'vp-srinivasa-rao-y', name: 'Y. Srinivasa Rao', role: 'Vice President', utility: 'APEPDCL' },
   { id: 'vp-roja-kumar', name: 'B. Roja Kumar', role: 'Vice President', utility: 'APEPDCL' },
   { id: 'js-siva-rama-krishna', name: 'K.V.V. Siva Rama Krishna', role: 'Joint Secretary', utility: 'APEPDCL' },
@@ -100,9 +100,6 @@ export const OTHER_MEMBERS: NamedMember[] = [
   { id: 'em-lakshmi-sai', name: 'K. Lakshmi Sai', role: 'Executive Member', utility: 'APEPDCL' },
 
   { id: 'em-mythili', name: 'P. Mythili', role: 'Executive Member', utility: 'APCPDCL' },
-
-  { id: 'vp-hemadri', name: 'R. Hemadri', role: 'Vice President', utility: 'APGENCO' },
-  { id: 'js-srinivasa-rao-v', name: 'V. Srinivasa Rao', role: 'Joint Secretary', utility: 'APGENCO' },
 ];
 
 export const UTILITY_TONE: Record<Utility, Tone> = Object.fromEntries(

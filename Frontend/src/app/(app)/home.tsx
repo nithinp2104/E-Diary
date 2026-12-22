@@ -23,9 +23,7 @@ import { formatShortDate, MONTH_NAMES, todayKey } from '@/features/notes';
 import {
   ANNOUNCEMENTS,
   BANNERS,
-  DEPARTMENTS,
   MISSION,
-  TRAININGS,
 } from '@/features/content/data';
 import { COMPANY_BODY, isNamed, memberTone, STATE_BODY, type NamedMember } from '@/features/organisation/data';
 import { cardStyle, colors, radius, sizes, spacing } from '@/theme';
@@ -47,7 +45,6 @@ function greetingFor(date: Date) {
 const LEADERS = STATE_BODY.slice(0, 2);
 /** Company Body bearers whose names are known. */
 const HEADS = Object.values(COMPANY_BODY).flat().filter(isNamed);
-const NEXT_TRAINING = TRAININGS[0];
 
 export default function HomeScreen() {
   const { user } = useAuth();
@@ -154,36 +151,6 @@ export default function HomeScreen() {
             </AppText>
             <ArrowLink onPress={() => router.push('/mission')} color={colors.onPrimary} />
           </Pressable>
-
-          <ExploreCard icon="graduation" title="Our Trainings" meta={`${TRAININGS.length} programmes`}>
-            <View style={styles.trainingRow}>
-              <View style={styles.dateBlock}>
-                <AppText variant="caption" color="primary" style={styles.bold}>
-                  {NEXT_TRAINING.start.month}
-                </AppText>
-                <AppText variant="title" color="primary">
-                  {NEXT_TRAINING.start.day}
-                </AppText>
-              </View>
-              <View style={styles.flex}>
-                <AppText variant="label" numberOfLines={2}>
-                  {NEXT_TRAINING.title}
-                </AppText>
-                <AppText variant="caption" color="textSecondary" numberOfLines={1}>
-                  {NEXT_TRAINING.schedule.split(' · ')[0]} · {NEXT_TRAINING.venue}
-                </AppText>
-              </View>
-            </View>
-            <ArrowLink onPress={() => router.push('/trainings')} />
-          </ExploreCard>
-
-          <ExploreCard icon="building" title="Departments" meta={`${DEPARTMENTS.length} departments`}>
-            <AppText variant="small" color="textSecondary">
-              {DEPARTMENTS.map((department) => department.name.split(' ')[0]).join(', ')} — contacts and resources in
-              one place.
-            </AppText>
-            <ArrowLink onPress={() => router.push('/departments')} />
-          </ExploreCard>
 
           <ExploreCard
             icon="fileText"
@@ -372,9 +339,6 @@ const styles = StyleSheet.create({
   },
   flex: {
     flex: 1,
-  },
-  bold: {
-    fontWeight: '700',
   },
   pressed: {
     opacity: 0.6,
@@ -583,18 +547,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.infoSoft,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  trainingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.background,
-  },
-  dateBlock: {
-    alignItems: 'center',
-    minWidth: 40,
   },
   announcement: {
     gap: spacing.xxs,

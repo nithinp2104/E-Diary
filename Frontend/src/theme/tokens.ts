@@ -185,7 +185,7 @@ export const cardStyle: ViewStyle = {
 };
 
 /**
- * Soft category tints (avatars, icon tiles, training banners). `from`/`to` drive the
+ * Soft category tints (avatars, icon tiles, banners). `from`/`to` drive the
  * gradient behind initials, `fg` is the text/icon colour drawn on top.
  */
 export const tones = {

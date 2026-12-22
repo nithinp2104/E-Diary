@@ -141,7 +141,7 @@ export function ArrowLink({ label = 'Know more', onPress, color = colors.primary
   );
 }
 
-/** Small rounded label, e.g. "Training", "2 new", "Few seats left". */
+/** Small rounded label, e.g. "Private", "2 new". */
 export function Tag({ label, tone = 'neutral' }: { label: string; tone?: 'neutral' | 'primary' | 'danger' | 'warning' | 'success' }) {
   return (
     <View style={[styles.tag, tagStyles[tone]]}>

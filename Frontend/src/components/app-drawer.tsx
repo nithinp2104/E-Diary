@@ -23,8 +23,6 @@ const MENU: MenuItem[] = [
   { label: 'My Diary 2027', icon: 'book', href: '/calendar' },
   { label: 'Our Mission', icon: 'target', href: '/mission' },
   { label: 'Our Organisation', icon: 'users', href: '/organisation' },
-  { label: 'Our Trainings', icon: 'graduation', href: '/trainings' },
-  { label: 'Departments', icon: 'building', href: '/departments' },
   { label: 'GOs & Announcements', icon: 'fileText', badge: String(ANNOUNCEMENTS.length) },
   { label: 'APTRANSCO Calendar', icon: 'calendar', href: '/aptransco-calendar' },
 ];
