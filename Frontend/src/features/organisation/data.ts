@@ -42,6 +42,9 @@ export type NamedMember = Member & { name: string };
 
 export const isNamed = (member: Member): member is NamedMember => Boolean(member.name);
 
+/** Smt. AGVS. Durga Devi is State Treasurer and APTRANSCO Secretary & Treasurer. */
+const DURGA_DEVI_PHOTO = require('@/assets/images/members/durga-devi.jpg');
+
 /** State office bearers of the association. */
 export const STATE_BODY: NamedMember[] = [
   {
@@ -60,7 +63,7 @@ export const STATE_BODY: NamedMember[] = [
     id: 'state-treasurer',
     name: 'Smt. AGVS. Durga Devi',
     role: 'State Treasurer',
-    photo: require('@/assets/images/members/durga-devi.jpg'),
+    photo: DURGA_DEVI_PHOTO,
   },
   {
     id: 'state-vice-president',
@@ -68,7 +71,11 @@ export const STATE_BODY: NamedMember[] = [
     role: 'Vice President',
     photo: require('@/assets/images/members/nageswara-rao.jpg'),
   },
+  { id: 'state-vice-president-srinivas', name: 'Sri V. Srinivas', role: 'Vice President' },
 ];
+
+/** Sri P. Ravi Sankar holds posts in both APTRANSCO and APEPDCL. */
+const RAVI_SANKAR_PHOTO = require('@/assets/images/members/ravi-sankar.jpg');
 
 /** Office bearers of each power utility: President, Vice President, Secretaries and Treasurer. */
 export const COMPANY_BODY: Record<Utility, Member[]> = {
@@ -76,11 +83,18 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
     { id: 'aptransco-president', role: 'President', name: 'Sri T. Kamalakar', utility: 'APTRANSCO' },
     { id: 'aptransco-vice-president', role: 'Vice President', name: 'V. Manoj Naidu', utility: 'APTRANSCO' },
     {
-      id: 'aptransco-secretary-treasurer',
-      role: 'Secretary & Treasurer',
+      id: 'aptransco-vice-president-ravi-sankar',
+      role: 'Vice President',
       name: 'Sri P. Ravi Sankar',
       utility: 'APTRANSCO',
-      photo: require('@/assets/images/members/ravi-sankar.jpg'),
+      photo: RAVI_SANKAR_PHOTO,
+    },
+    {
+      id: 'aptransco-secretary-treasurer',
+      role: 'Secretary & Treasurer',
+      name: 'Smt. AGVS. Durga Devi',
+      utility: 'APTRANSCO',
+      photo: DURGA_DEVI_PHOTO,
     },
     { id: 'aptransco-joint-secretary', role: 'Joint Secretary', name: 'Bepar Mahboob Basha', utility: 'APTRANSCO' },
   ],
@@ -92,7 +106,13 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
   ],
   APEPDCL: [
     { id: 'apepdcl-president', role: 'President', utility: 'APEPDCL' },
-    { id: 'apepdcl-secretary', role: 'Secretary', utility: 'APEPDCL' },
+    {
+      id: 'apepdcl-general-secretary',
+      role: 'General Secretary',
+      name: 'Sri P. Ravi Sankar',
+      utility: 'APEPDCL',
+      photo: RAVI_SANKAR_PHOTO,
+    },
     { id: 'apepdcl-treasurer', role: 'Treasurer', utility: 'APEPDCL' },
   ],
   APCPDCL: [
