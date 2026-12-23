@@ -44,10 +44,30 @@ export const isNamed = (member: Member): member is NamedMember => Boolean(member
 
 /** State office bearers of the association. */
 export const STATE_BODY: NamedMember[] = [
-  { id: 'state-president', name: 'Sri K. Hamza Nawaz Khan', role: 'State President' },
-  { id: 'state-general-secretary', name: 'Sri M. Sai Babu Garu', role: 'State General Secretary' },
-  { id: 'state-treasurer', name: 'Smt. AGVS. Durga Devi', role: 'State Treasurer' },
-  { id: 'state-vice-president', name: 'Sri K.V.V. Nageswara Rao', role: 'Vice President' },
+  {
+    id: 'state-president',
+    name: 'Sri K. Hamza Nawaz Khan',
+    role: 'State President',
+    photo: require('@/assets/images/members/hamza-nawaz-khan.jpg'),
+  },
+  {
+    id: 'state-general-secretary',
+    name: 'Sri M. Sai Babu Garu',
+    role: 'State General Secretary',
+    photo: require('@/assets/images/members/sai-babu.jpg'),
+  },
+  {
+    id: 'state-treasurer',
+    name: 'Smt. AGVS. Durga Devi',
+    role: 'State Treasurer',
+    photo: require('@/assets/images/members/durga-devi.jpg'),
+  },
+  {
+    id: 'state-vice-president',
+    name: 'Sri K.V.V. Nageswara Rao',
+    role: 'Vice President',
+    photo: require('@/assets/images/members/nageswara-rao.jpg'),
+  },
 ];
 
 /** Office bearers of each power utility: President, Vice President, Secretaries and Treasurer. */
@@ -60,6 +80,7 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
       role: 'Secretary & Treasurer',
       name: 'Sri P. Ravi Sankar',
       utility: 'APTRANSCO',
+      photo: require('@/assets/images/members/ravi-sankar.jpg'),
     },
     { id: 'aptransco-joint-secretary', role: 'Joint Secretary', name: 'Bepar Mahboob Basha', utility: 'APTRANSCO' },
   ],
@@ -75,7 +96,13 @@ export const COMPANY_BODY: Record<Utility, Member[]> = {
     { id: 'apepdcl-treasurer', role: 'Treasurer', utility: 'APEPDCL' },
   ],
   APCPDCL: [
-    { id: 'apcpdcl-president', role: 'President', name: 'Sri B. Sai Srinivasulu', utility: 'APCPDCL' },
+    {
+      id: 'apcpdcl-president',
+      role: 'President',
+      name: 'Sri B. Sai Srinivasulu',
+      utility: 'APCPDCL',
+      photo: require('@/assets/images/members/sai-srinivasulu.jpg'),
+    },
     { id: 'apcpdcl-secretary', role: 'Secretary', name: 'Sri K. Gopi', utility: 'APCPDCL' },
     { id: 'apcpdcl-treasurer', role: 'Treasurer', name: 'Sri V. Siva Shanmukha Rao', utility: 'APCPDCL' },
   ],
@@ -96,7 +123,13 @@ export const OTHER_MEMBERS: NamedMember[] = [
   { id: 'vp-srinivasa-rao-y', name: 'Y. Srinivasa Rao', role: 'Vice President', utility: 'APEPDCL' },
   { id: 'vp-roja-kumar', name: 'B. Roja Kumar', role: 'Vice President', utility: 'APEPDCL' },
   { id: 'js-siva-rama-krishna', name: 'K.V.V. Siva Rama Krishna', role: 'Joint Secretary', utility: 'APEPDCL' },
-  { id: 'js-sivarama-krishna', name: 'M. Sivarama Krishna', role: 'Joint Secretary', utility: 'APEPDCL' },
+  {
+    id: 'js-sivarama-krishna',
+    name: 'M. Sivarama Krishna',
+    role: 'Joint Secretary',
+    utility: 'APEPDCL',
+    photo: require('@/assets/images/members/sivarama-krishna.jpg'),
+  },
   { id: 'em-lakshmi-sai', name: 'K. Lakshmi Sai', role: 'Executive Member', utility: 'APEPDCL' },
 
   { id: 'em-mythili', name: 'P. Mythili', role: 'Executive Member', utility: 'APCPDCL' },

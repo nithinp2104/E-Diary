@@ -20,11 +20,9 @@ import { AppButton, AppText, ArrowLink, SectionLabel, Tag } from '@/components/u
 import { useAuth } from '@/features/auth';
 import { upcomingGeneralHolidays } from '@/features/holidays';
 import { formatShortDate, MONTH_NAMES, todayKey } from '@/features/notes';
-import {
-  ANNOUNCEMENTS,
-  BANNERS,
-  MISSION,
-} from '@/features/content/data';
+import { BANNERS } from '@/features/content/data';
+import { ANNOUNCEMENTS } from '@/features/gos/data';
+import { MISSION_HEADER } from '@/features/mission/data';
 import { COMPANY_BODY, isNamed, memberTone, STATE_BODY, type NamedMember } from '@/features/organisation/data';
 import { cardStyle, colors, radius, sizes, spacing } from '@/theme';
 
@@ -147,7 +145,7 @@ export default function HomeScreen() {
               Our mission
             </AppText>
             <AppText variant="heading" color="onPrimary" style={styles.missionText}>
-              {MISSION.statement}
+              {MISSION_HEADER.statement}
             </AppText>
             <ArrowLink onPress={() => router.push('/mission')} color={colors.onPrimary} />
           </Pressable>
@@ -155,7 +153,7 @@ export default function HomeScreen() {
           <ExploreCard
             icon="fileText"
             title="GOs & Announcements"
-            right={<Tag label={`${ANNOUNCEMENTS.length} new`} tone="danger" />}>
+            right={<ArrowLink label="View all" onPress={() => router.push('/gos')} />}>
             {ANNOUNCEMENTS.map((item, index) => (
               <View key={item.id} style={[styles.announcement, index > 0 && styles.announcementBorder]}>
                 <AppText variant="overline" color="primary">
@@ -199,7 +197,7 @@ export default function HomeScreen() {
         </View>
 
         <AppText variant="caption" color="textMuted" align="center">
-          Sample content · managed by your organisation
+          Content managed by APEDAEWA
         </AppText>
       </ScrollView>
 

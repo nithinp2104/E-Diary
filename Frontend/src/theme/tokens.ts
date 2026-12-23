@@ -118,6 +118,11 @@ export const typography = {
 
 export type TypographyVariant = keyof typeof typography;
 
+/** Elegant serif for display headings (system fonts, no download needed). */
+export const fontFamilies = {
+  serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, "Times New Roman", serif' }),
+} as const;
+
 export const spacing = {
   xxs: 2,
   xs: 4,

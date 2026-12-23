@@ -7,7 +7,7 @@ import { Avatar } from '@/components/avatar';
 import { Icon, type IconName } from '@/components/icon';
 import { AppText } from '@/components/ui';
 import { useAuth } from '@/features/auth';
-import { ANNOUNCEMENTS } from '@/features/content/data';
+import { ANNOUNCEMENTS } from '@/features/gos/data';
 import { colors, radius, sizes, spacing } from '@/theme';
 
 interface MenuItem {
@@ -23,7 +23,8 @@ const MENU: MenuItem[] = [
   { label: 'My Diary 2027', icon: 'book', href: '/calendar' },
   { label: 'Our Mission', icon: 'target', href: '/mission' },
   { label: 'Our Organisation', icon: 'users', href: '/organisation' },
-  { label: 'GOs & Announcements', icon: 'fileText', badge: String(ANNOUNCEMENTS.length) },
+  { label: 'Our Achievements', icon: 'award', href: '/achievements' },
+  { label: 'GOs & Announcements', icon: 'fileText', href: '/gos', badge: String(ANNOUNCEMENTS.length) },
   { label: 'APTRANSCO Calendar', icon: 'calendar', href: '/aptransco-calendar' },
 ];
 
